@@ -297,6 +297,14 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'text editor terminal linux'
       },
       {
+        name: 'Vim',
+        description: 'Modal text editor',
+        href: 'https://www.vim.org/',
+        icon: import('@/assets/tools/vim.svg?raw'),
+        color: '#019733',
+        keywords: 'editor terminal linux vi neovim'
+      },
+      {
         name: 'Notepad++',
         description: 'Quick edits',
         href: 'https://notepad-plus-plus.org/',
