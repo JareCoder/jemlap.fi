@@ -49,11 +49,11 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Python',
-        description: 'Scripts & tooling',
+        description: 'AI, APIs & scripts',
         href: 'https://www.python.org/',
         icon: import('@/assets/tools/python.svg?raw'),
         color: '#3776AB',
-        keywords: 'py automation'
+        keywords: 'py ai machine learning llm api backend automation scripting'
       },
       {
         name: 'Dart',
@@ -78,6 +78,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/cplusplus.svg?raw'),
         color: '#659AD2',
         keywords: 'cpp unreal game'
+      },
+      {
+        name: 'Rust',
+        description: 'Systems programming',
+        href: 'https://www.rust-lang.org/',
+        icon: import('@/assets/tools/rust.svg?raw'),
+        color: '#DEA584',
+        keywords: 'cargo performance cli'
       },
       {
         name: 'Java',
@@ -126,6 +134,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/react.svg?raw'),
         color: '#61DAFB',
         keywords: 'frontend vite javascript typescript'
+      },
+      {
+        name: 'Vue',
+        description: 'UI framework',
+        href: 'https://vuejs.org/',
+        icon: import('@/assets/tools/vue.svg?raw'),
+        color: '#4FC08D',
+        keywords: 'vue.js vuejs frontend javascript typescript'
       },
       {
         name: 'Next.js',
@@ -207,11 +223,26 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Claude Code',
-        description: 'AI pair programmer',
+        description: 'AI coding CLI',
         href: 'https://claude.com/claude-code',
         icon: import('@/assets/tools/claude.svg?raw'),
         color: '#D97757',
-        keywords: 'ai anthropic llm'
+        keywords: 'ai anthropic llm claude cli terminal agent'
+      },
+      {
+        name: 'Antigravity',
+        description: 'Agentic AI IDE',
+        href: 'https://antigravity.google/',
+        icon: import('@/assets/tools/antigravity.svg?raw'),
+        color: '#3186FF',
+        keywords: 'ai ide google gemini agent editor'
+      },
+      {
+        name: 'OpenSpec',
+        description: 'Spec-driven AI coding',
+        href: 'https://github.com/Fission-AI/OpenSpec',
+        icon: import('@/assets/tools/openspec.svg?raw'),
+        keywords: 'ai specs planning requirements sdd'
       },
       {
         name: 'Nano',
@@ -270,6 +301,14 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'oci'
       },
       {
+        name: 'UpCloud',
+        description: 'European cloud',
+        href: 'https://upcloud.com/',
+        icon: import('@/assets/tools/upcloud.svg?raw'),
+        color: '#7B00FF',
+        keywords: 'finland finnish europe vps servers'
+      },
+      {
         name: 'Firebase',
         description: 'App backend',
         href: 'https://firebase.google.com/',
@@ -286,17 +325,17 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Cloudflare',
-        description: 'DNS, CDN & security',
+        description: 'DNS, CDN & hosting',
         href: 'https://www.cloudflare.com/',
         icon: import('@/assets/tools/cloudflare.svg?raw'),
         color: '#F38020',
-        keywords: 'networking'
+        keywords: 'networking security pages workers web hosting'
       }
     ]
   },
   {
     id: 'servers',
-    title: 'Servers & Databases',
+    title: 'Servers & Networking',
     chip: 'Servers',
     description: 'Keeping things running, on-site or in the cloud',
     tools: [
@@ -325,6 +364,13 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'devops compose'
       },
       {
+        name: 'LXC',
+        description: 'Linux containers',
+        href: 'https://linuxcontainers.org/',
+        icon: import('@/assets/tools/lxc.svg?raw'),
+        keywords: 'lxd incus proxmox virtualization containers'
+      },
+      {
         name: 'Ansible',
         description: 'Automation',
         href: 'https://www.ansible.com/',
@@ -338,7 +384,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://nginx.org/',
         icon: import('@/assets/tools/nginx.svg?raw'),
         color: '#009639',
-        keywords: 'reverse proxy http'
+        keywords: 'reverse proxy http networking'
       },
       {
         name: 'Apache',
@@ -348,6 +394,37 @@ export const toolCategories: ToolCategory[] = [
         color: '#D22128',
         keywords: 'http'
       },
+      {
+        name: 'Tailscale',
+        description: 'Mesh VPN',
+        href: 'https://tailscale.com/',
+        icon: import('@/assets/tools/tailscale.svg?raw'),
+        keywords: 'networking vpn wireguard remote access'
+      },
+      {
+        name: 'Nagios',
+        description: 'Monitoring',
+        href: 'https://www.nagios.org/',
+        icon: import('@/assets/tools/nagios.svg?raw'),
+        color: '#4CAF50',
+        keywords: 'monitoring alerts uptime networking'
+      },
+      {
+        name: 'Raspberry Pi',
+        description: 'Tinkering & home lab',
+        href: 'https://www.raspberrypi.com/',
+        icon: import('@/assets/tools/raspberrypi.svg?raw'),
+        color: '#A22846',
+        keywords: 'hardware self-hosting'
+      }
+    ]
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    chip: 'Databases',
+    description: 'Where the data lives',
+    tools: [
       {
         name: 'PostgreSQL',
         description: 'Database',
@@ -371,14 +448,6 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/mongodb.svg?raw'),
         color: '#47A248',
         keywords: 'nosql'
-      },
-      {
-        name: 'Raspberry Pi',
-        description: 'Tinkering & home lab',
-        href: 'https://www.raspberrypi.com/',
-        icon: import('@/assets/tools/raspberrypi.svg?raw'),
-        color: '#A22846',
-        keywords: 'hardware self-hosting'
       }
     ]
   },
@@ -401,6 +470,14 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.unrealengine.com/',
         icon: import('@/assets/tools/unreal.svg?raw'),
         keywords: 'gamedev ue5 c++'
+      },
+      {
+        name: 'Godot',
+        description: 'Game engine',
+        href: 'https://godotengine.org/',
+        icon: import('@/assets/tools/godot.svg?raw'),
+        color: '#478CBF',
+        keywords: 'gamedev gdscript open source'
       },
       {
         name: 'Blender',
