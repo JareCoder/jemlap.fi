@@ -82,6 +82,8 @@ const total = toolCategories.reduce((sum, category) => sum + category.tools.leng
 </style>
 
 <script>
+  import { matchesAll, questionTerms } from './toolSearch'
+
   class ToolExplorer extends HTMLElement {
     connectedCallback() {
       const filters = this.querySelector<HTMLElement>('[data-filters]')!
@@ -93,7 +95,7 @@ const total = toolCategories.reduce((sum, category) => sum + category.tools.leng
       let category = 'all'
 
       const update = () => {
-        const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+        const terms = questionTerms(input.value)
         const filtering = terms.length > 0 || category !== 'all'
         let shown = 0
 
@@ -102,8 +104,7 @@ const total = toolCategories.reduce((sum, category) => sum + category.tools.leng
           const inCategory = category === 'all' || section.dataset.category === category
           let matches = 0
           for (const tool of tools) {
-            const text = tool.dataset.search ?? ''
-            const match = inCategory && terms.every((term) => text.includes(term))
+            const match = inCategory && matchesAll(tool.dataset.search ?? '', terms)
             tool.style.display = match ? '' : 'none'
             if (match) matches++
           }
@@ -133,6 +134,13 @@ const total = toolCategories.reduce((sum, category) => sum + category.tools.leng
       })
 
       filters.hidden = false
+
+      // Links such as /about?q=docker#tools, from the front page, open with a search filled in
+      const query = new URLSearchParams(location.search).get('q')
+      if (query) {
+        input.value = query
+        update()
+      }
     }
   }
 

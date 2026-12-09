@@ -47,10 +47,11 @@ There are no tests. `npm run build` is the verification step.
 | Site title, author, description, header menu, footer, integrations (Waline, Pagefind, links logbook) | `src/site.config.ts` |
 | Blog posts | `src/content/blog/<slug>/index.md` (or `.mdx`), with the post's images in the same folder |
 | Blog frontmatter schema | `src/content.config.ts` |
-| Home page: intro, experience, education, skills | `src/pages/index.astro` (hardcoded in the page) |
+| Home page: intro, experience, education | `src/pages/index.astro` (hardcoded in the page) |
+| Home page Skills: favourite tools and the "Ask what I know" box | `featured: true` on tools in `src/components/about/tools.ts`; box in `src/components/home/SkillsAsk.astro` |
 | Projects list | `src/pages/projects/index.astro` (arrays passed to `ProjectSection`) |
 | About page: bio, hobbies, social links, website history timeline | `src/pages/about/index.astro` |
-| About page tools & skills (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
+| Tools & skills for the About page and the front page (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
 | Links page data: recommended courses, friends, other links | `public/links.json` |
 | Links page layout | `src/pages/links/index.astro` |
 | Legal pages | `src/pages/terms/*.md` |

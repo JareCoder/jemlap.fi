@@ -1,11 +1,8 @@
 ---
-import { type ImageMetadata } from 'astro'
-import { Image } from 'astro:assets'
-
-import { Svg } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
 
-import type { ToolCategory } from './tools'
+import { toolSearchText, type ToolCategory } from './tools'
+import ToolTile from './ToolTile.astro'
 
 interface Props {
   class?: string
@@ -14,14 +11,6 @@ interface Props {
 
 const { class: className, category, ...props } = Astro.props
 const { id, title, description, tools } = category
-
-function isImageMetadata(obj: unknown): obj is ImageMetadata {
-  return typeof obj === 'object' && obj !== null && 'src' in obj
-}
-
-function searchText(tool: ToolCategory['tools'][number]) {
-  return [tool.name, tool.description, tool.keywords].join(' ').toLowerCase()
-}
 ---
 
 <div
@@ -45,75 +34,7 @@ function searchText(tool: ToolCategory['tools'][number]) {
 
   <div class='grid grid-cols-2 gap-1 md:grid-cols-3 xl:grid-cols-4'>
     {tools.map((tool) => (
-      <a
-        class='tool group text-sm leading-tight no-underline'
-        href={tool.href}
-        id={tool.name}
-        target='_blank'
-        rel='noopener noreferrer'
-        data-search={searchText(tool)}
-        style={tool.color ? `--tool-color: ${tool.color}` : undefined}
-      >
-        <div class='tool-inner flex items-center gap-x-2.5 rounded-lg border border-transparent p-1'>
-          {[tool.icon, tool.darkIcon].map((icon, i) => {
-            if (!icon) return null
-            const visibility = tool.darkIcon ? (i === 0 ? 'dark:hidden' : 'hidden dark:block') : ''
-            return isImageMetadata(icon) ? (
-              <div class={cn('tool-icon size-9 shrink-0 rounded-lg bg-card p-1.5', visibility)}>
-                <Image src={icon} alt={tool.name} class='h-full w-full object-contain' />
-              </div>
-            ) : (
-              <Svg
-                src={icon}
-                class={cn(
-                  'tool-icon size-9 shrink-0 rounded-lg bg-card fill-foreground p-1.5',
-                  visibility
-                )}
-              />
-            )
-          })}
-          <div class='flex min-w-0 flex-col gap-y-0.5'>
-            <div class='font-medium text-foreground'>{tool.name}</div>
-            <div class='text-xs font-normal text-muted-foreground'>{tool.description}</div>
-          </div>
-        </div>
-      </a>
+      <ToolTile tool={tool} id={tool.name} data-search={toolSearchText(tool)} />
     ))}
   </div>
 </div>
-
-<style>
-  .tool {
-    --tool-color: hsl(var(--primary));
-  }
-  .tool-inner {
-    transition:
-      border-color 0.2s,
-      background-color 0.2s,
-      transform 0.2s;
-  }
-  .tool-icon {
-    transition:
-      box-shadow 0.2s,
-      transform 0.2s;
-  }
-  .tool:hover .tool-inner,
-  .tool:focus-visible .tool-inner {
-    border-color: color-mix(in srgb, var(--tool-color) 45%, transparent);
-    background-color: color-mix(in srgb, var(--tool-color) 9%, transparent);
-  }
-  .tool:hover .tool-icon,
-  .tool:focus-visible .tool-icon {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--tool-color) 50%, transparent),
-      0 4px 16px color-mix(in srgb, var(--tool-color) 35%, transparent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .tool:hover .tool-inner {
-      transform: translateY(-1px);
-    }
-    .tool:hover .tool-icon {
-      transform: scale(1.06);
-    }
-  }
-</style>

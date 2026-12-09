@@ -8,7 +8,7 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 //import ProjectCard from '@/components/home/ProjectCard.astro'
 import ExperienceCard from '@/components/home/ExperienceCard.astro'
 import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
+import SkillsAsk from '@/components/home/SkillsAsk.astro'
 import avatar from '@/assets/avatar.png'
 import forestPortrait from '@/assets/backgrounds/forest-portrait.webp'
 import forest from '@/assets/backgrounds/forest.webp'
@@ -20,12 +20,6 @@ import saarniCloudLogo from '@/assets/logos/saarni-cloud.webp'
 import utuLogo from '@/assets/logos/utu.webp'
 import wapiceLogo from '@/assets/logos/wapice.webp'
 import config from '@/site-config'
-
-const languages = ['TypeScript', 'JavaScript', 'Python', 'Flutter', 'Java', 'C++', 'C#', 'Bash', 'PowerShell']
-const frontend = ['React + Vite', 'Astro', 'Next.js', 'Tailwind CSS']
-const backend = ['Node.js', '.NET', 'PostgreSQL', 'MySQL', 'Firebase', 'MongoDB']
-const cloud = ['AWS', 'Azure', 'Oracle', 'Vercel', 'Docker', 'Linux', 'Windows', 'Nginx', 'Apache']
-const other = ['UE5', 'Unity', 'Blender', 'DaVinci Resolve', 'Photoshop', 'Gimp', 'Figma', 'After Effects']
 
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -247,11 +241,7 @@ const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
       </Section>
 */}
       <Section title='Skills'>
-        <SkillLayout title='Languages' skills={languages} />
-        <SkillLayout title='Frontend' skills={frontend} />
-        <SkillLayout title='Backend' skills={backend} />
-        <SkillLayout title='Cloud' skills={cloud} />
-        <SkillLayout title='Other' skills={other} />
+        <SkillsAsk />
       </Section>
     </div>
   </main>

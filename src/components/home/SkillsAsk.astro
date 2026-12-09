@@ -1,0 +1,199 @@
+---
+import { Button, Icon } from 'astro-pure/user'
+import { toolCategories, toolSearchText } from '@/components/about/tools'
+import type { IndexedTool } from '@/components/about/toolSearch'
+import ToolTile from '@/components/about/ToolTile.astro'
+
+const tools = toolCategories.flatMap((category) =>
+  category.tools.map((tool) => ({ tool, category: category.title }))
+)
+const featured = tools.filter(({ tool }) => tool.featured).map(({ tool }) => tool)
+const index: IndexedTool[] = tools.map(({ tool, category }) => ({
+  name: tool.name,
+  description: tool.description,
+  category,
+  text: toolSearchText(tool)
+}))
+
+const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#tools`
+---
+
+<skills-ask class='flex flex-col gap-y-4'>
+  <div class='flex flex-wrap gap-2'>
+    {featured.map((tool) => (
+      <ToolTile tool={tool} href={aboutSearch(tool.name)} compact />
+    ))}
+  </div>
+
+  {/* Without JavaScript the form opens the About page search instead */}
+  <form action='/about#tools' method='get' role='search' class='relative' data-form>
+    <label for='skills-ask-input' class='sr-only'>
+      Ask what I know
+    </label>
+    <Icon
+      name='search'
+      class='pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground'
+    />
+    <input
+      id='skills-ask-input'
+      name='q'
+      type='search'
+      placeholder='Ask what I know, like "Docker" or "AI"'
+      autocomplete='off'
+      spellcheck='false'
+      maxlength='100'
+      class='w-full rounded-xl border bg-muted py-2.5 pe-3 ps-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40'
+      data-input
+    />
+  </form>
+
+  <div aria-live='polite' class='empty:-mt-4' data-answer></div>
+
+  <Button
+    title={`All ${tools.length} tools`}
+    class='w-fit self-end'
+    href='/about#tools'
+    variant='ahead'
+  />
+
+  <script
+    type='application/json'
+    data-index
+    set:html={JSON.stringify(index).replace(/</g, '\\u003c')}
+  />
+</skills-ask>
+
+<script>
+  import { questionTerms, rankTools, type IndexedTool } from '@/components/about/toolSearch'
+
+  const MAX_RESULTS = 6
+  const LINKEDIN = 'https://www.linkedin.com/in/jesse-lappalainen/'
+
+  const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#tools`
+
+  /** "Web framework" becomes "web framework", but "AI coding CLI" stays as it is */
+  const lowerFirst = (text: string) =>
+    /^[A-Z][a-z]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text
+
+  function element<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className: string,
+    ...children: (Node | string)[]
+  ) {
+    const node = document.createElement(tag)
+    node.className = className
+    node.append(...children)
+    return node
+  }
+
+  const strong = (text: string) => element('strong', 'font-medium text-foreground', text)
+
+  /** Joins names as "A", "A and B" or "A, B and C" */
+  function nameList(names: string[]): (Node | string)[] {
+    return names.flatMap((name, i) => {
+      const separator = i === 0 ? [] : [i === names.length - 1 ? ' and ' : ', ']
+      return [...separator, strong(name)]
+    })
+  }
+
+  class SkillsAsk extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector<HTMLFormElement>('[data-form]')!
+      const input = this.querySelector<HTMLInputElement>('[data-input]')!
+      const answer = this.querySelector<HTMLElement>('[data-answer]')!
+      const index: IndexedTool[] = JSON.parse(
+        this.querySelector<HTMLScriptElement>('[data-index]')!.textContent ?? '[]'
+      )
+      let timer: number | undefined
+
+      const render = () => {
+        const terms = questionTerms(input.value)
+        answer.replaceChildren()
+        if (terms.length === 0) return
+
+        const box = element('div', 'flex flex-col gap-y-2.5 rounded-xl border p-3 text-sm')
+        const matches = rankTools(index, terms)
+        const query = terms.join(' ')
+
+        if (matches.length === 0) {
+          const link = element('a', 'underline', 'ask me on LinkedIn')
+          link.setAttribute('href', LINKEDIN)
+          link.setAttribute('target', '_blank')
+          link.setAttribute('rel', 'noopener noreferrer')
+          box.append(
+            element(
+              'p',
+              'text-muted-foreground',
+              "That's not on my list yet. If you're curious, ",
+              link,
+              '!'
+            )
+          )
+          answer.append(box)
+          return
+        }
+
+        const top = matches[0]
+        const text =
+          matches.length === 1
+            ? element(
+                'p',
+                'text-muted-foreground',
+                'Yes! I use ',
+                strong(top.name),
+                ` (${lowerFirst(top.description)}). It's in my ${top.category} toolbox.`
+              )
+            : element(
+                'p',
+                'text-muted-foreground',
+                `Yes! ${matches.length} of my tools match, like `,
+                ...nameList(matches.slice(0, 3).map((tool) => tool.name)),
+                '.'
+              )
+        box.append(text)
+
+        const list = element('div', 'flex flex-wrap gap-1.5')
+        for (const tool of matches.slice(0, MAX_RESULTS)) {
+          const pill = element(
+            'a',
+            'rounded-full border px-2.5 py-1 text-xs text-foreground no-underline transition-colors hover:border-foreground/40',
+            tool.name,
+            element('span', 'text-muted-foreground', ` · ${tool.category}`)
+          )
+          pill.setAttribute('href', aboutSearch(tool.name))
+          list.append(pill)
+        }
+        box.append(list)
+
+        const more = element(
+          'a',
+          'w-fit text-xs text-muted-foreground underline',
+          matches.length > MAX_RESULTS
+            ? `See all ${matches.length} on the About page`
+            : `See ${matches.length === 1 ? 'it' : 'them'} on the About page`
+        )
+        more.setAttribute('href', aboutSearch(query))
+        box.append(more)
+        answer.append(box)
+      }
+
+      input.addEventListener('input', () => {
+        window.clearTimeout(timer)
+        timer = window.setTimeout(render, 150)
+      })
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          input.value = ''
+          render()
+        }
+      })
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        window.clearTimeout(timer)
+        render()
+      })
+    }
+  }
+
+  customElements.define('skills-ask', SkillsAsk)
+</script>

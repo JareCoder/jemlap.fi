@@ -15,6 +15,13 @@ export interface Tool {
   color?: string
   /** Extra search terms that aren't in the name or description */
   keywords?: string
+  /** Shown among the favourites in the front page Skills section */
+  featured?: boolean
+}
+
+/** Lowercase text that the tool search matches against */
+export function toolSearchText(tool: Tool): string {
+  return [tool.name, tool.description, tool.keywords].join(' ').toLowerCase()
 }
 
 export interface ToolCategory {
@@ -36,6 +43,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'TypeScript',
+        featured: true,
         description: 'Web & backend',
         href: 'https://www.typescriptlang.org/',
         icon: import('@/assets/tools/typescript.svg?raw'),
@@ -52,6 +60,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Python',
+        featured: true,
         description: 'AI, APIs & scripts',
         href: 'https://www.python.org/',
         icon: import('@/assets/tools/python.svg?raw'),
@@ -125,6 +134,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Flutter',
+        featured: true,
         description: 'Mobile apps',
         href: 'https://flutter.dev/',
         icon: import('@/assets/tools/flutter.svg?raw'),
@@ -133,6 +143,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'React',
+        featured: true,
         description: 'UI library',
         href: 'https://react.dev/',
         icon: import('@/assets/tools/react.svg?raw'),
@@ -149,6 +160,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Svelte',
+        featured: true,
         description: 'Web framework',
         href: 'https://svelte.dev/',
         icon: import('@/assets/tools/svelte.svg?raw'),
@@ -164,6 +176,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Astro',
+        featured: true,
         description: 'Web framework',
         href: 'https://astro.build/',
         icon: import('@/assets/tools/astro.svg?raw'),
@@ -195,6 +208,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'FastAPI',
+        featured: true,
         description: 'Python APIs',
         href: 'https://fastapi.tiangolo.com/',
         icon: import('@/assets/tools/fastapi.svg?raw'),
@@ -299,6 +313,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Claude Code',
+        featured: true,
         description: 'AI coding CLI',
         href: 'https://claude.com/claude-code',
         icon: import('@/assets/tools/claude.svg?raw'),
@@ -374,6 +389,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'vLLM',
+        featured: true,
         description: 'LLM inference',
         href: 'https://docs.vllm.ai/',
         icon: import('@/assets/tools/vllm.svg?raw'),
@@ -428,6 +444,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'AWS',
+        featured: true,
         description: 'Cloud platform',
         href: 'https://aws.amazon.com/',
         icon: import('@/assets/tools/aws.svg?raw'),
@@ -436,6 +453,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Azure',
+        featured: true,
         description: 'Cloud platform',
         href: 'https://azure.microsoft.com/',
         icon: import('@/assets/tools/azure.svg?raw'),
@@ -444,6 +462,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Google Cloud',
+        featured: true,
         description: 'Cloud platform',
         href: 'https://cloud.google.com/',
         icon: import('@/assets/tools/gcp.svg?raw'),
@@ -507,6 +526,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Linux',
+        featured: true,
         description: 'Servers & desktops',
         href: 'https://www.kernel.org/',
         icon: import('@/assets/tools/linux.svg?raw'),
@@ -523,6 +543,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Docker',
+        featured: true,
         description: 'Containers',
         href: 'https://www.docker.com/',
         icon: import('@/assets/tools/docker.svg?raw'),
@@ -682,6 +703,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Blender',
+        featured: true,
         description: '3D modeling & animation',
         href: 'https://www.blender.org/',
         icon: import('@/assets/tools/blender.svg?raw'),
@@ -706,6 +728,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'DaVinci Resolve',
+        featured: true,
         description: 'Video editing',
         href: 'https://www.blackmagicdesign.com/products/davinciresolve/',
         icon: import('@/assets/tools/resolve.svg?raw'),
