@@ -56,7 +56,8 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.python.org/',
         icon: import('@/assets/tools/python.svg?raw'),
         color: '#3776AB',
-        keywords: 'py ai machine learning llm api backend automation scripting'
+        keywords:
+          'py ai machine learning llm api backend automation scripting web scraping beautifulsoup requests mcp'
       },
       {
         name: 'Dart',
@@ -279,6 +280,13 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'ai specs planning requirements sdd'
       },
       {
+        name: 'MCP',
+        description: 'AI tool servers',
+        href: 'https://modelcontextprotocol.io/',
+        icon: import('@/assets/tools/mcp.svg?raw'),
+        keywords: 'model context protocol fastmcp ai agents tool calling lounas'
+      },
+      {
         name: 'Gemini API',
         description: "Google's AI models",
         href: 'https://ai.google.dev/',
@@ -330,7 +338,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.litellm.ai/',
         icon: litellmIcon,
         color: '#1D3FD6',
-        keywords: 'ai llm proxy api openai models self-hosting'
+        keywords: 'ai llm proxy api openai models mcp self-hosting'
       },
       {
         name: 'Open WebUI',
