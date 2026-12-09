@@ -659,6 +659,15 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'nosql mongoose'
       },
       {
+        name: 'Redis',
+        featured: true,
+        description: 'Cache & key-value store',
+        href: 'https://redis.io/',
+        icon: import('@/assets/tools/redis.svg?raw'),
+        color: '#FF4438',
+        keywords: 'database caching in-memory nosql queues pub/sub sessions valkey'
+      },
+      {
         name: 'S3',
         featured: true,
         description: 'Object storage',
