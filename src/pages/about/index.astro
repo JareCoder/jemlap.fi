@@ -2,11 +2,11 @@
 import { Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import Substats from '@/components/about/Substats.astro'
-import ToolSection from '@/components/about/ToolSection.astro'
+import ToolExplorer from '@/components/about/ToolExplorer.astro'
 
 const headings = [
   { depth: 2, slug: 'hobbies', text: 'Hobbies' },
-  { depth: 2, slug: 'tools', text: 'Tools' },
+  { depth: 2, slug: 'tools', text: 'Tools & Skills' },
   { depth: 2, slug: 'social-networks', text: 'Social Networks' },
   { depth: 2, slug: 'about-blog', text: 'About Blog' }
 ]
@@ -65,164 +65,11 @@ const headings = [
   </ul>
 
   {/* tools */}
-  <h2 id='tools'>Tools</h2>
-  <p>What I like to use to get me from the start to the finish line:</p>
-  <ToolSection
-    class='mb-5'
-    title='Development'
-    tools={[
-      {
-        name: 'VS Code',
-        description: 'IDE',
-        href: 'https://code.visualstudio.com/',
-        icon: import('@/assets/tools/vscode.svg?raw')
-      },
-      {
-        name: 'Nano',
-        description: 'Text editor',
-        href: 'https://www.nano-editor.org',
-        icon: import('@/assets/tools/nano.svg?raw')
-      },
-      {
-        name: 'Notepad++',
-        description: 'Text editor',
-        href: 'https://notepad-plus-plus.org/',
-        icon: import('@/assets/tools/notepad.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='Cloud & Hosting'
-    tools={[
-      {
-        name: 'AWS',
-        description: 'Service',
-        href: 'https://aws.amazon.com/',
-        icon: import('@/assets/tools/aws.svg?raw')
-      },
-      {
-        name: 'Azure',
-        description: 'Service',
-        href: 'https://azure.microsoft.com/',
-        icon: import('@/assets/tools/azure.svg?raw')
-      },
-      {
-        name: 'Oracle Cloud',
-        description: 'Service',
-        href: 'https://www.oracle.com/cloud/',
-        icon: import('@/assets/tools/oracle.svg?raw')
-      },
-      {
-        name: 'Vercel',
-        description: 'Service',
-        href: 'https://vercel.com/',
-        icon: import('@/assets/tools/vercel.svg?raw')
-      },
-      {
-        name: 'Cloudflare',
-        description: 'Service',
-        href: 'https://www.cloudflare.com/',
-        icon: import('@/assets/tools/cloudflare.svg?raw')
-      },
-      {
-        name: 'Docker',
-        description: 'Containerization',
-        href: 'https://www.docker.com/',
-        icon: import('@/assets/tools/docker.svg?raw')
-      },
-      {
-        name: 'Nginx',
-        description: 'Web Server',
-        href: 'https://www.nginx.com/',
-        icon: import('@/assets/tools/nginx.svg?raw')
-      },
-      {
-        name: 'Apache',
-        description: 'Web Server',
-        href: 'https://httpd.apache.org/',
-        icon: import('@/assets/tools/apache.svg?raw')
-      },
-      {
-        name: 'PostgreSQL',
-        description: 'Database',
-        href: 'https://www.postgresql.org/',
-        icon: import('@/assets/tools/psql.svg?raw')
-      },
-      {
-        name: 'MongoDB',
-        description: 'Database',
-        href: 'https://www.mongodb.com/',
-        icon: import('@/assets/tools/mongodb.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='Game Engines & 3D'
-    tools={[
-      {
-        name: 'Unity',
-        description: 'Game Engine',
-        href: 'https://unity.com/',
-        icon: import('@/assets/tools/unity.svg?raw')
-      },
-      {
-        name: 'Unreal Engine',
-        description: 'Game Engine',
-        href: 'https://www.unrealengine.com/',
-        icon: import('@/assets/tools/unreal.svg?raw')
-      },
-      {
-        name: 'Blender',
-        description: '3D Modelling & Animation',
-        href: 'https://www.blender.org/',
-        icon: import('@/assets/tools/blender.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='Design & Video'
-    tools={[
-      {
-        name: 'Figma',
-        description: 'Website Drawing & Prototyping',
-        href: 'https://www.figma.com/',
-        icon: import('@/assets/tools/figma.svg?raw')
-      },
-      {
-        name: 'DaVinci Resolve',
-        description: 'Video Editing',
-        href: 'https://www.blackmagicdesign.com/products/davinciresolve/',
-        icon: import('@/assets/tools/resolve.svg?raw')
-      },
-      {
-        name: 'Gimp',
-        description: 'Picture Editing & Textures',
-        href: 'https://www.gimp.org/',
-        icon: import('@/assets/tools/gimp.svg?raw')
-      },
-      {
-        name: 'Photoshop',
-        description: 'Picture Editing & Textures',
-        href: 'https://www.adobe.com/products/photoshop',
-        icon: import('@/assets/tools/photoshop.svg?raw')
-      },
-      {
-        name: 'After Effects',
-        description: 'Motion Graphics',
-        href: 'https://www.adobe.com/products/aftereffects',
-        icon: import('@/assets/tools/aftereffects.svg?raw')
-      },
-      {
-        name: 'Audacity',
-        description: 'Basic Audio Editing',
-        href: 'https://www.audacityteam.org/',
-        icon: import('@/assets/tools/audacity.svg?raw')
-      }
-    ]}
-  />
+  <h2 id='tools'>Tools & Skills</h2>
+  <p>
+    What I reach for to get from the first idea to the finish line, grouped by what I use it for.
+  </p>
+  <ToolExplorer />
 
   {/* social-networks */}
   <h2 id='social-networks'>Social Networks</h2>
@@ -283,6 +130,10 @@ const headings = [
       {
         date: '2026-11-22',
         content: 'Added new projects, hackathon results and friends.'
+      },
+      {
+        date: '2026-12-09',
+        content: 'Rebuilt the Tools & Skills section with 80+ tools, search and category filters.'
       }
     ]}
   />
@@ -292,26 +143,48 @@ const headings = [
   </p>
   <ul>
     <li>
-      Framework & Theme: <a href='https://astro.build/' target='_blank'>Astro</a> + <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'>Astro Theme Pure</a
-      >
+      Framework & Theme:{' '}
+      <a href='https://astro.build/' target='_blank'>
+        Astro
+      </a>{' '}
+      +{' '}
+      <a href='https://github.com/cworld1/astro-theme-pure' target='_blank'>
+        Astro Theme Pure
+      </a>
     </li>
     <li>
-      Site hosting: <a href='https://vercel.com/' target='_blank'>Vercel</a>
+      Site hosting:{' '}
+      <a href='https://vercel.com/' target='_blank'>
+        Vercel
+      </a>
     </li>
     <li>
-      CI/CD: <a href='https://vercel.com/workflow' target='_blank'>Vercel Workflow</a>
-    </li>
-    <li>Comment system: <a href='https://waline.js.org' target='_blank'>Waline</a></li>
-    <li>
-      Visits: <a href='https://supabase.com/' target='_blank'>Supabase</a> +
-      <a href='https://waline.js.org/' target='_blank'>Waline</a>
+      CI/CD:{' '}
+      <a href='https://vercel.com/workflow' target='_blank'>
+        Vercel Workflow
+      </a>
     </li>
     <li>
-      Other statistics: <a href='https://github.com/spencerwooo/substats' target='_blank'
-        >Substats</a
-      >
+      Comment system:{' '}
+      <a href='https://waline.js.org' target='_blank'>
+        Waline
+      </a>
+    </li>
+    <li>
+      Visits:{' '}
+      <a href='https://supabase.com/' target='_blank'>
+        Supabase
+      </a>{' '}
+      +
+      <a href='https://waline.js.org/' target='_blank'>
+        Waline
+      </a>
+    </li>
+    <li>
+      Other statistics:{' '}
+      <a href='https://github.com/spencerwooo/substats' target='_blank'>
+        Substats
+      </a>
     </li>
   </ul>
 </PageLayout>
