@@ -446,18 +446,19 @@ export const toolCategories: ToolCategory[] = [
     ]
   },
   {
-    id: 'databases',
-    title: 'Databases',
-    chip: 'Databases',
+    id: 'data',
+    title: 'Data & Storage',
+    chip: 'Data',
     description: 'Where the data lives',
     tools: [
       {
         name: 'PostgreSQL',
-        description: 'Database',
+        description: 'SQL & vectors (pgvector)',
         href: 'https://www.postgresql.org/',
         icon: import('@/assets/tools/psql.svg?raw'),
         color: '#4169E1',
-        keywords: 'sql postgres'
+        keywords:
+          'database sql postgres pgvector vector database embeddings similarity search rag ai'
       },
       {
         name: 'MySQL',
@@ -474,6 +475,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/mongodb.svg?raw'),
         color: '#47A248',
         keywords: 'nosql'
+      },
+      {
+        name: 'S3',
+        description: 'Object storage',
+        href: 'https://en.wikipedia.org/wiki/Amazon_S3',
+        icon: import('@/assets/tools/s3.svg?raw'),
+        color: '#E25444',
+        keywords: 'buckets files aws gcp google cloud storage upcloud minio self-hosting'
       }
     ]
   },
