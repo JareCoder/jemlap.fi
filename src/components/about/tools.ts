@@ -15,7 +15,7 @@ export interface Tool {
   color?: string
   /** Extra search terms that aren't in the name or description */
   keywords?: string
-  /** Shown among the favourites in the front page Skills section */
+  /** A favourite: the front page Skills section opens with 12 of these, picked at random */
   featured?: boolean
 }
 
@@ -449,7 +449,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://aws.amazon.com/',
         icon: import('@/assets/tools/aws.svg?raw'),
         color: '#FF9900',
-        keywords: 'amazon web services'
+        keywords: 'amazon web services hosting'
       },
       {
         name: 'Azure',
@@ -458,7 +458,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://azure.microsoft.com/',
         icon: import('@/assets/tools/azure.svg?raw'),
         color: '#0078D4',
-        keywords: 'microsoft'
+        keywords: 'microsoft hosting'
       },
       {
         name: 'Google Cloud',
@@ -467,7 +467,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://cloud.google.com/',
         icon: import('@/assets/tools/gcp.svg?raw'),
         color: '#4285F4',
-        keywords: 'gcp text-to-speech'
+        keywords: 'gcp text-to-speech hosting'
       },
       {
         name: 'Oracle Cloud',
@@ -475,7 +475,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.oracle.com/cloud/',
         icon: import('@/assets/tools/oracle.svg?raw'),
         color: '#C74634',
-        keywords: 'oci'
+        keywords: 'oci hosting'
       },
       {
         name: 'UpCloud',
@@ -483,7 +483,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://upcloud.com/',
         icon: import('@/assets/tools/upcloud.svg?raw'),
         color: '#7B00FF',
-        keywords: 'finland finnish europe vps servers'
+        keywords: 'finland finnish europe vps servers hosting'
       },
       {
         name: 'Firebase',
@@ -548,7 +548,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.docker.com/',
         icon: import('@/assets/tools/docker.svg?raw'),
         color: '#2496ED',
-        keywords: 'devops compose docker hub'
+        keywords: 'devops compose docker hub self-hosting'
       },
       {
         name: 'LXC',
@@ -571,7 +571,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://nginx.org/',
         icon: import('@/assets/tools/nginx.svg?raw'),
         color: '#009639',
-        keywords: 'reverse proxy http networking rtmp streaming'
+        keywords: 'reverse proxy http networking rtmp streaming web hosting'
       },
       {
         name: 'Apache',
@@ -579,7 +579,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://httpd.apache.org/',
         icon: import('@/assets/tools/apache.svg?raw'),
         color: '#D22128',
-        keywords: 'http'
+        keywords: 'http web hosting'
       },
       {
         name: 'Caddy',
@@ -587,7 +587,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://caddyserver.com/',
         icon: import('@/assets/tools/caddy.svg?raw'),
         color: '#1F88C0',
-        keywords: 'reverse proxy http https tls certificates'
+        keywords: 'reverse proxy http https tls certificates web hosting'
       },
       {
         name: 'Tailscale',

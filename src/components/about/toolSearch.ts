@@ -26,9 +26,21 @@ function searchWords(text: string): string[] {
   return words.flatMap((word) => [word, ...word.split(/[./-]+/).filter(Boolean)])
 }
 
+/** The term and its singular forms, so "videos" finds "video" and "libraries" finds "library" */
+function termForms(term: string): string[] {
+  const forms = [term]
+  if (term.length > 3 && term.endsWith('ies')) forms.push(term.slice(0, -3) + 'y')
+  else if (term.length > 3 && term.endsWith('s') && !term.endsWith('ss')) {
+    forms.push(term.slice(0, -1))
+    if (term.endsWith('es') && term.length > 5) forms.push(term.slice(0, -2))
+  }
+  return forms
+}
+
 /** A term matches when a word of the text starts with it, so "ai" doesn't match "tailwind" */
 function hasTerm(words: string[], term: string): boolean {
-  return words.some((word) => word.startsWith(term))
+  const forms = termForms(term)
+  return words.some((word) => forms.some((form) => word.startsWith(form)))
 }
 
 /** Whether every term matches the search text */

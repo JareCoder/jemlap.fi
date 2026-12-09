@@ -48,7 +48,7 @@ There are no tests. `npm run build` is the verification step.
 | Blog posts | `src/content/blog/<slug>/index.md` (or `.mdx`), with the post's images in the same folder |
 | Blog frontmatter schema | `src/content.config.ts` |
 | Home page: intro, experience, education | `src/pages/index.astro` (hardcoded in the page) |
-| Home page Skills: favourite tools and the "Ask what I know" box | `featured: true` on tools in `src/components/about/tools.ts`; box in `src/components/home/SkillsAsk.astro` |
+| Home page Skills: tool shuffle, "Ask what I know" box and suggested questions | Opening set: `featured: true` on tools in `src/components/about/tools.ts`. Draw size and suggested questions: `src/components/home/SkillsAsk.astro` |
 | Projects list | `src/pages/projects/index.astro` (arrays passed to `ProjectSection`) |
 | About page: bio, hobbies, social links, website history timeline | `src/pages/about/index.astro` |
 | Tools & skills for the About page and the front page (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
