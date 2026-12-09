@@ -1,5 +1,7 @@
 import type { ImageMetadata } from 'astro'
 
+import litellmIcon from '@/assets/tools/litellm.png'
+
 export type ToolIcon = Promise<typeof import('*.svg?raw')> | ImageMetadata
 
 export interface Tool {
@@ -222,6 +224,30 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'git actions ci/cd devops'
       },
       {
+        name: 'Nano',
+        description: 'Editing on servers',
+        href: 'https://www.nano-editor.org',
+        icon: import('@/assets/tools/nano.svg?raw'),
+        color: '#CC88FF',
+        keywords: 'text editor terminal linux'
+      },
+      {
+        name: 'Notepad++',
+        description: 'Quick edits',
+        href: 'https://notepad-plus-plus.org/',
+        icon: import('@/assets/tools/notepad.svg?raw'),
+        color: '#90E59A',
+        keywords: 'text editor windows'
+      }
+    ]
+  },
+  {
+    id: 'ai',
+    title: 'AI & LLMs',
+    chip: 'AI',
+    description: 'Coding with AI and running models',
+    tools: [
+      {
         name: 'Claude Code',
         description: 'AI coding CLI',
         href: 'https://claude.com/claude-code',
@@ -245,20 +271,20 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'ai specs planning requirements sdd'
       },
       {
-        name: 'Nano',
-        description: 'Editing on servers',
-        href: 'https://www.nano-editor.org',
-        icon: import('@/assets/tools/nano.svg?raw'),
-        color: '#CC88FF',
-        keywords: 'text editor terminal linux'
+        name: 'LiteLLM',
+        description: 'LLM gateway',
+        href: 'https://www.litellm.ai/',
+        icon: litellmIcon,
+        color: '#1D3FD6',
+        keywords: 'ai llm proxy api openai models self-hosting'
       },
       {
-        name: 'Notepad++',
-        description: 'Quick edits',
-        href: 'https://notepad-plus-plus.org/',
-        icon: import('@/assets/tools/notepad.svg?raw'),
-        color: '#90E59A',
-        keywords: 'text editor windows'
+        name: 'vLLM',
+        description: 'LLM inference',
+        href: 'https://docs.vllm.ai/',
+        icon: import('@/assets/tools/vllm.svg?raw'),
+        color: '#30A2FF',
+        keywords: 'ai llm serving models gpu self-hosting'
       }
     ]
   },
