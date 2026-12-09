@@ -170,9 +170,20 @@ const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#to
 
   const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#tools`
 
-  /** "Web framework" becomes "web framework", but "AI coding CLI" stays as it is */
-  const lowerFirst = (text: string) =>
-    /^[A-Z][a-z]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text
+  /** Proper nouns that start descriptions but aren't tool names themselves */
+  const PROPER_NOUNS = ['European', 'Unreal']
+
+  /**
+   * Lowercases the description's first word to fit mid-sentence: "Web framework" becomes
+   * "web framework". Acronyms, CamelCase words and names stay: "AI coding CLI", "MySQL-compatible
+   * database" and "Python APIs" keep their case.
+   */
+  function lowerFirst(text: string, keep: Set<string>) {
+    const word = text.split(/[\s-]/)[0]
+    return /^[A-Z][a-z]+$/.test(word) && !keep.has(word)
+      ? text[0].toLowerCase() + text.slice(1)
+      : text
+  }
 
   function shuffled<T>(items: T[]): T[] {
     const result = [...items]
@@ -295,6 +306,7 @@ const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#to
       const index: IndexedTool[] = JSON.parse(
         this.querySelector<HTMLScriptElement>('[data-index]')!.textContent ?? '[]'
       )
+      const keepCase = new Set([...index.map((tool) => tool.name), ...PROPER_NOUNS])
       let timer: number | undefined
 
       const render = () => {
@@ -336,7 +348,7 @@ const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#to
                 'text-muted-foreground',
                 `${yes}I use `,
                 strong(top.name),
-                ` (${lowerFirst(top.description)}). It's in my ${top.category} toolbox.`
+                ` (${lowerFirst(top.description, keepCase)}). It's in my ${top.category} toolbox.`
               )
             : element(
                 'p',

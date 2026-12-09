@@ -193,7 +193,6 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Node.js',
-        featured: true,
         description: 'JavaScript runtime',
         href: 'https://nodejs.org/',
         icon: import('@/assets/tools/nodejs.svg?raw'),
@@ -640,7 +639,15 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.mysql.com/',
         icon: import('@/assets/tools/mysql.svg?raw'),
         color: '#4479A1',
-        keywords: 'sql mariadb'
+        keywords: 'sql'
+      },
+      {
+        name: 'MariaDB',
+        description: 'MySQL-compatible database',
+        href: 'https://mariadb.org/',
+        icon: import('@/assets/tools/mariadb.svg?raw'),
+        color: '#2E7D9A',
+        keywords: 'sql mysql fork'
       },
       {
         name: 'SQLite',
