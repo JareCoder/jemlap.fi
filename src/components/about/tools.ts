@@ -490,6 +490,15 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/s3.svg?raw'),
         color: '#E25444',
         keywords: 'buckets files aws gcp google cloud storage upcloud minio self-hosting'
+      },
+      {
+        name: 'ZFS',
+        description: 'Software RAID & NAS',
+        href: 'https://openzfs.org/',
+        icon: import('@/assets/tools/zfs.svg?raw'),
+        color: '#2A667F',
+        keywords:
+          'openzfs raid raid-z raidz storage filesystem nas pools snapshots home lab self-hosting'
       }
     ]
   },
