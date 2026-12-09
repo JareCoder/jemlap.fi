@@ -257,6 +257,13 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'ai anthropic llm claude cli terminal agent'
       },
       {
+        name: 'OpenCode',
+        description: 'Open-source AI coding CLI',
+        href: 'https://opencode.ai/',
+        icon: import('@/assets/tools/opencode.svg?raw'),
+        keywords: 'ai llm cli terminal agent open source'
+      },
+      {
         name: 'Antigravity',
         description: 'Agentic AI IDE',
         href: 'https://antigravity.google/',
