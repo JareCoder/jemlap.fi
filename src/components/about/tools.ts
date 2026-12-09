@@ -292,6 +292,14 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://elevenlabs.io/developers',
         icon: import('@/assets/tools/elevenlabs.svg?raw'),
         keywords: 'ai text to speech tts voice audio api'
+      },
+      {
+        name: 'Gemini API',
+        description: "Google's AI models",
+        href: 'https://ai.google.dev/',
+        icon: import('@/assets/tools/gemini.svg?raw'),
+        color: '#8E75B2',
+        keywords: 'ai llm google gemini models multimodal'
       }
     ]
   },
