@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro'
 
 import litellmIcon from '@/assets/tools/litellm.png'
+import openWebuiIcon from '@/assets/tools/openwebui.png'
 
 export type ToolIcon = Promise<typeof import('*.svg?raw')> | ImageMetadata
 
@@ -271,27 +272,12 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'ai specs planning requirements sdd'
       },
       {
-        name: 'LiteLLM',
-        description: 'LLM gateway',
-        href: 'https://www.litellm.ai/',
-        icon: litellmIcon,
-        color: '#1D3FD6',
-        keywords: 'ai llm proxy api openai models self-hosting'
-      },
-      {
-        name: 'vLLM',
-        description: 'LLM inference',
-        href: 'https://docs.vllm.ai/',
-        icon: import('@/assets/tools/vllm.svg?raw'),
-        color: '#30A2FF',
-        keywords: 'ai llm serving models open weight gpu self-hosting'
-      },
-      {
-        name: 'Ollama',
-        description: 'Local LLMs',
-        href: 'https://ollama.com/',
-        icon: import('@/assets/tools/ollama.svg?raw'),
-        keywords: 'ai llm local models open weight self-hosting'
+        name: 'Gemini API',
+        description: "Google's AI models",
+        href: 'https://ai.google.dev/',
+        icon: import('@/assets/tools/gemini.svg?raw'),
+        color: '#8E75B2',
+        keywords: 'ai llm google gemini models multimodal'
       },
       {
         name: 'ElevenLabs API',
@@ -301,12 +287,58 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'ai text to speech tts voice audio api'
       },
       {
-        name: 'Gemini API',
-        description: "Google's AI models",
-        href: 'https://ai.google.dev/',
-        icon: import('@/assets/tools/gemini.svg?raw'),
-        color: '#8E75B2',
-        keywords: 'ai llm google gemini models multimodal'
+        name: 'Hugging Face',
+        description: 'Open models & datasets',
+        href: 'https://huggingface.co/',
+        icon: import('@/assets/tools/huggingface.svg?raw'),
+        color: '#FFD21E',
+        keywords: 'ai llm models open weight transformers datasets hub qwen gemma'
+      },
+      {
+        name: 'vLLM',
+        description: 'LLM inference',
+        href: 'https://docs.vllm.ai/',
+        icon: import('@/assets/tools/vllm.svg?raw'),
+        color: '#30A2FF',
+        keywords: 'ai llm serving models open weight gpu self-hosting qwen gemma'
+      },
+      {
+        name: 'Ollama',
+        description: 'Local LLMs',
+        href: 'https://ollama.com/',
+        icon: import('@/assets/tools/ollama.svg?raw'),
+        keywords: 'ai llm local models open weight self-hosting qwen gemma'
+      },
+      {
+        name: 'llama.cpp',
+        description: 'Local LLM engine',
+        href: 'https://github.com/ggml-org/llama.cpp',
+        icon: import('@/assets/tools/llamacpp.svg?raw'),
+        keywords:
+          'ai llm local models open weight gguf quantization cpu gpu self-hosting qwen gemma'
+      },
+      {
+        name: 'LiteLLM',
+        description: 'LLM gateway',
+        href: 'https://www.litellm.ai/',
+        icon: litellmIcon,
+        color: '#1D3FD6',
+        keywords: 'ai llm proxy api openai models self-hosting'
+      },
+      {
+        name: 'Open WebUI',
+        description: 'Self-hosted AI chat',
+        href: 'https://openwebui.com/',
+        icon: openWebuiIcon,
+        keywords: 'ai llm chat interface chatgpt ollama self-hosting'
+      },
+      {
+        name: 'LibreChat',
+        description: 'Self-hosted AI chat',
+        href: 'https://www.librechat.ai/',
+        icon: import('@/assets/tools/librechat.svg?raw'),
+        color: '#0970EF',
+        keywords: 'ai llm chat interface chatgpt multi-model self-hosting'
       }
     ]
   },
