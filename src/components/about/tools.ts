@@ -57,7 +57,7 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/python.svg?raw'),
         color: '#3776AB',
         keywords:
-          'py ai machine learning llm api backend automation scripting web scraping beautifulsoup requests mcp'
+          'py ai machine learning llm api backend automation scripting web scraping beautifulsoup requests mcp fastapi numpy neural networks tkinter discord bot'
       },
       {
         name: 'Dart',
@@ -73,7 +73,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://learn.microsoft.com/dotnet/csharp/',
         icon: import('@/assets/tools/csharp.svg?raw'),
         color: '#9B4F96',
-        keywords: 'csharp dotnet game'
+        keywords: 'csharp dotnet game cs2 counterstrikesharp plugins game server winforms'
       },
       {
         name: 'C++',
@@ -89,7 +89,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.rust-lang.org/',
         icon: import('@/assets/tools/rust.svg?raw'),
         color: '#DEA584',
-        keywords: 'cargo performance cli'
+        keywords: 'cargo performance cli axum tokio ratatui mesh networking'
       },
       {
         name: 'Java',
@@ -97,7 +97,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://dev.java/',
         icon: import('@/assets/tools/java.svg?raw'),
         color: '#EA2D2E',
-        keywords: 'jvm'
+        keywords: 'jvm maven junit'
       },
       {
         name: 'Bash',
@@ -129,7 +129,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://flutter.dev/',
         icon: import('@/assets/tools/flutter.svg?raw'),
         color: '#02569B',
-        keywords: 'dart ios android cross-platform'
+        keywords: 'dart ios android cross-platform bloc freezed hive state management'
       },
       {
         name: 'React',
@@ -137,7 +137,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://react.dev/',
         icon: import('@/assets/tools/react.svg?raw'),
         color: '#61DAFB',
-        keywords: 'frontend vite javascript typescript'
+        keywords: 'frontend vite javascript typescript mui shadcn radix zustand'
       },
       {
         name: 'Vue',
@@ -146,6 +146,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/vue.svg?raw'),
         color: '#4FC08D',
         keywords: 'vue.js vuejs frontend javascript typescript'
+      },
+      {
+        name: 'Svelte',
+        description: 'Web framework',
+        href: 'https://svelte.dev/',
+        icon: import('@/assets/tools/svelte.svg?raw'),
+        color: '#FF3E00',
+        keywords: 'sveltekit frontend javascript typescript'
       },
       {
         name: 'Next.js',
@@ -179,12 +187,28 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'backend api javascript typescript'
       },
       {
+        name: 'Express',
+        description: 'Node.js APIs',
+        href: 'https://expressjs.com/',
+        icon: import('@/assets/tools/express.svg?raw'),
+        keywords: 'backend api rest node javascript typescript jwt'
+      },
+      {
+        name: 'FastAPI',
+        description: 'Python APIs',
+        href: 'https://fastapi.tiangolo.com/',
+        icon: import('@/assets/tools/fastapi.svg?raw'),
+        color: '#009688',
+        keywords: 'backend api rest python pydantic openapi'
+      },
+      {
         name: '.NET',
         description: 'C# apps & APIs',
         href: 'https://dotnet.microsoft.com/',
         icon: import('@/assets/tools/dotnet.svg?raw'),
         color: '#512BD4',
-        keywords: 'dotnet csharp backend api microsoft'
+        keywords:
+          'dotnet csharp backend api microsoft entity framework ef core winforms cs2 counterstrikesharp plugins'
       },
       {
         name: 'Serverpod',
@@ -220,10 +244,34 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'GitHub',
-        description: 'Code hosting & CI',
+        description: 'Code hosting',
         href: 'https://github.com/',
         icon: import('@/assets/tools/github.svg?raw'),
-        keywords: 'git actions ci/cd devops'
+        keywords: 'git repositories pull requests open source'
+      },
+      {
+        name: 'GitHub Actions',
+        description: 'CI/CD pipelines',
+        href: 'https://github.com/features/actions',
+        icon: import('@/assets/tools/github-actions.svg?raw'),
+        color: '#2088FF',
+        keywords: 'ci cd ci/cd devops automation deploy'
+      },
+      {
+        name: 'Vite',
+        description: 'Build tool',
+        href: 'https://vite.dev/',
+        icon: import('@/assets/tools/vite.svg?raw'),
+        color: '#9135FF',
+        keywords: 'frontend bundler dev server vitest testing'
+      },
+      {
+        name: 'Playwright',
+        description: 'Testing & automation',
+        href: 'https://playwright.dev/',
+        icon: import('@/assets/tools/playwright.svg?raw'),
+        color: '#2EAD33',
+        keywords: 'e2e end-to-end testing browser automation scraping'
       },
       {
         name: 'Nano',
@@ -287,12 +335,27 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'model context protocol fastmcp ai agents tool calling lounas'
       },
       {
+        name: 'Genkit',
+        description: 'AI agent framework',
+        href: 'https://genkit.dev/',
+        icon: import('@/assets/tools/genkit.svg?raw'),
+        keywords: 'ai agents tool calling flows llm google firebase python typescript'
+      },
+      {
+        name: 'Claude API',
+        description: "Anthropic's AI models",
+        href: 'https://docs.claude.com/',
+        icon: import('@/assets/tools/claude-api.svg?raw'),
+        color: '#D97757',
+        keywords: 'ai llm anthropic claude models api'
+      },
+      {
         name: 'Gemini API',
         description: "Google's AI models",
         href: 'https://ai.google.dev/',
         icon: import('@/assets/tools/gemini.svg?raw'),
         color: '#8E75B2',
-        keywords: 'ai llm google gemini models multimodal'
+        keywords: 'ai llm google gemini models multimodal gemini live realtime voice embeddings'
       },
       {
         name: 'ElevenLabs API',
@@ -385,7 +448,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://cloud.google.com/',
         icon: import('@/assets/tools/gcp.svg?raw'),
         color: '#4285F4',
-        keywords: 'gcp'
+        keywords: 'gcp text-to-speech'
       },
       {
         name: 'Oracle Cloud',
@@ -409,7 +472,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://firebase.google.com/',
         icon: import('@/assets/tools/firebase.svg?raw'),
         color: '#DD2C00',
-        keywords: 'database auth google mobile'
+        keywords: 'database auth google mobile firestore cloud functions crashlytics'
       },
       {
         name: 'Vercel',
@@ -425,6 +488,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/cloudflare.svg?raw'),
         color: '#F38020',
         keywords: 'networking security pages workers web hosting'
+      },
+      {
+        name: 'Twilio',
+        description: 'SMS & voice API',
+        href: 'https://www.twilio.com/',
+        icon: import('@/assets/tools/twilio.svg?raw'),
+        color: '#F22F46',
+        keywords: 'sms phone calls voice messaging api communications'
       }
     ]
   },
@@ -456,7 +527,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.docker.com/',
         icon: import('@/assets/tools/docker.svg?raw'),
         color: '#2496ED',
-        keywords: 'devops compose'
+        keywords: 'devops compose docker hub'
       },
       {
         name: 'LXC',
@@ -479,7 +550,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://nginx.org/',
         icon: import('@/assets/tools/nginx.svg?raw'),
         color: '#009639',
-        keywords: 'reverse proxy http networking'
+        keywords: 'reverse proxy http networking rtmp streaming'
       },
       {
         name: 'Apache',
@@ -488,6 +559,14 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/apache.svg?raw'),
         color: '#D22128',
         keywords: 'http'
+      },
+      {
+        name: 'Caddy',
+        description: 'Web server & HTTPS',
+        href: 'https://caddyserver.com/',
+        icon: import('@/assets/tools/caddy.svg?raw'),
+        color: '#1F88C0',
+        keywords: 'reverse proxy http https tls certificates'
       },
       {
         name: 'Tailscale',
@@ -527,7 +606,7 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/psql.svg?raw'),
         color: '#4169E1',
         keywords:
-          'database sql postgres pgvector vector database embeddings similarity search rag ai'
+          'database sql postgres pgvector vector database embeddings similarity search rag ai sqlalchemy alembic migrations'
       },
       {
         name: 'MySQL',
@@ -538,12 +617,20 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'sql mariadb'
       },
       {
+        name: 'SQLite',
+        description: 'Embedded database',
+        href: 'https://sqlite.org/',
+        icon: import('@/assets/tools/sqlite.svg?raw'),
+        color: '#4A9BC7',
+        keywords: 'database sql sequelize local file'
+      },
+      {
         name: 'MongoDB',
         description: 'Database',
         href: 'https://www.mongodb.com/',
         icon: import('@/assets/tools/mongodb.svg?raw'),
         color: '#47A248',
-        keywords: 'nosql'
+        keywords: 'nosql mongoose'
       },
       {
         name: 'S3',
@@ -551,7 +638,8 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://en.wikipedia.org/wiki/Amazon_S3',
         icon: import('@/assets/tools/s3.svg?raw'),
         color: '#E25444',
-        keywords: 'buckets files aws gcp google cloud storage upcloud minio self-hosting'
+        keywords:
+          'buckets files aws gcp google cloud storage upcloud minio self-hosting presigned uploads video'
       },
       {
         name: 'ZFS',
@@ -623,6 +711,13 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/resolve.svg?raw'),
         color: '#3A9BDC',
         keywords: 'video color grading'
+      },
+      {
+        name: 'HLAE',
+        description: 'CS2 movie making',
+        href: 'https://www.advancedfx.org/',
+        icon: import('@/assets/tools/hlae.svg?raw'),
+        keywords: 'half-life advanced effects advancedfx cs2 counter-strike frag movies video'
       },
       {
         name: 'GIMP',
