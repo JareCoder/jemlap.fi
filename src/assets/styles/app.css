@@ -278,7 +278,7 @@ body:has(#page-background) header-component.expanded:not(.not-top) #headerExpand
     width: 2.75rem;
     height: 2.75rem;
   }
-  body:has(#page-background) #content a.inline-flex {
+  body:has(#page-background) #content :is(a, button).inline-flex {
     min-height: 2.5rem;
     padding-inline: 0.75rem;
   }

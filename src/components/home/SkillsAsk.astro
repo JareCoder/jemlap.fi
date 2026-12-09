@@ -1,0 +1,415 @@
+---
+import { Button, Icon } from 'astro-pure/user'
+import { toolCategories, toolSearchText } from '@/components/about/tools'
+import type { IndexedTool } from '@/components/about/toolSearch'
+import ToolTile from '@/components/about/ToolTile.astro'
+
+/** Tools per draw. Phones show the first 8 */
+const DRAW = 12
+
+/** Questions the visitor can click to try the box */
+const suggestions = [
+  'Do you do AI?',
+  'How do you host things?',
+  'Can you edit videos?',
+  'What databases do you use?'
+]
+
+const tools = toolCategories.flatMap((category) =>
+  category.tools.map((tool) => ({ tool, category }))
+)
+const index: IndexedTool[] = tools.map(({ tool, category }) => ({
+  name: tool.name,
+  description: tool.description,
+  category: category.title,
+  text: toolSearchText(tool)
+}))
+
+function shuffled<T>(items: T[]): T[] {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+// The page is rendered per request, so each visit opens with a different set of favourites
+const firstDraw = shuffled(tools.filter(({ tool }) => tool.featured)).slice(0, DRAW)
+const rest = tools.filter((entry) => !firstDraw.includes(entry))
+
+const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#tools`
+---
+
+<skills-ask class='flex flex-col gap-y-4'>
+  <div class='flex flex-col gap-y-3'>
+    <div class='tool-grid grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4' data-grid>
+      {firstDraw.map(({ tool, category }) => (
+        <ToolTile
+          tool={tool}
+          href={aboutSearch(tool.name)}
+          data-category={category.id}
+          data-name={tool.name}
+          compact
+        />
+      ))}
+    </div>
+
+    <div class='flex items-center gap-x-3'>
+      {/* Needs JavaScript, so it shows once the script runs */}
+      <div hidden data-shuffle-wrap>
+        <Button as='button' type='button' class='cursor-pointer' data-shuffle>
+          <svg
+            slot='before'
+            xmlns='http://www.w3.org/2000/svg'
+            width='16'
+            height='16'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke-width='2'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            class='stroke-muted-foreground group-hover:stroke-primary'
+            aria-hidden='true'
+            data-shuffle-icon
+          >
+            <path d='M3 17h3c2 0 3-1 4-2.5l4-6C15 7 16 6.5 18 6.5h3' />
+            <path d='m18 3.5 3 3-3 3' />
+            <path d='M3 6.5h3c2 0 3 .5 4 2' />
+            <path d='M14 15c1 1.5 2 2 4 2h3' />
+            <path d='m18 14 3 3-3 3' />
+          </svg>
+          <span>Shuffle</span>
+        </Button>
+      </div>
+      <Button
+        title={`All ${tools.length} tools`}
+        class='ms-auto'
+        href='/about#tools'
+        variant='ahead'
+      />
+    </div>
+  </div>
+
+  <div class='flex flex-col gap-y-2.5'>
+    {/* Without JavaScript the form opens the About page search instead */}
+    <form action='/about#tools' method='get' role='search' class='relative' data-form>
+      <label for='skills-ask-input' class='sr-only'>
+        Ask what I know
+      </label>
+      <Icon
+        name='search'
+        class='pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground'
+      />
+      <input
+        id='skills-ask-input'
+        name='q'
+        type='search'
+        placeholder='Ask what I know, like "Docker" or "AI"'
+        autocomplete='off'
+        spellcheck='false'
+        maxlength='100'
+        class='w-full rounded-xl border bg-muted py-2.5 pe-3 ps-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40'
+        data-input
+      />
+    </form>
+
+    <div hidden data-suggestions-wrap>
+      <div class='flex flex-wrap items-center gap-1.5 text-xs'>
+        <span class='me-0.5 text-muted-foreground'>Try</span>
+        {suggestions.map((question) => (
+          <button
+            type='button'
+            class='cursor-pointer rounded-full border bg-muted px-2.5 py-1 text-foreground transition-colors hover:border-foreground/40'
+            data-suggestion
+          >
+            {question}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div aria-live='polite' class='empty:-mt-4' data-answer></div>
+  <div aria-live='polite' class='sr-only' data-shuffle-status></div>
+
+  {/* The tools waiting for their turn in the grid */}
+  <div hidden data-pool>
+    {rest.map(({ tool, category }) => (
+      <ToolTile
+        tool={tool}
+        href={aboutSearch(tool.name)}
+        data-category={category.id}
+        data-name={tool.name}
+        compact
+      />
+    ))}
+  </div>
+
+  <script
+    type='application/json'
+    data-index
+    set:html={JSON.stringify(index).replace(/</g, '\\u003c')}
+  />
+</skills-ask>
+
+<style>
+  @media (max-width: 639px) {
+    .tool-grid > :global(:nth-child(n + 9)) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { questionTerms, rankTools, type IndexedTool } from '@/components/about/toolSearch'
+
+  const DRAW = 12
+  const MAX_RESULTS = 6
+  const LINKEDIN = 'https://www.linkedin.com/in/jesse-lappalainen/'
+
+  const aboutSearch = (query: string) => `/about?q=${encodeURIComponent(query)}#tools`
+
+  /** Proper nouns that start descriptions but aren't tool names themselves */
+  const PROPER_NOUNS = ['European', 'Unreal']
+
+  /**
+   * Lowercases the description's first word to fit mid-sentence: "Web framework" becomes
+   * "web framework". Acronyms, CamelCase words and names stay: "AI coding CLI", "MySQL-compatible
+   * database" and "Python APIs" keep their case.
+   */
+  function lowerFirst(text: string, keep: Set<string>) {
+    const word = text.split(/[\s-]/)[0]
+    return /^[A-Z][a-z]+$/.test(word) && !keep.has(word)
+      ? text[0].toLowerCase() + text.slice(1)
+      : text
+  }
+
+  function shuffled<T>(items: T[]): T[] {
+    const result = [...items]
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[result[i], result[j]] = [result[j], result[i]]
+    }
+    return result
+  }
+
+  function element<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className: string,
+    ...children: (Node | string)[]
+  ) {
+    const node = document.createElement(tag)
+    node.className = className
+    node.append(...children)
+    return node
+  }
+
+  const strong = (text: string) => element('strong', 'font-medium text-foreground', text)
+
+  /** Joins names as "A", "A and B" or "A, B and C" */
+  function nameList(names: string[]): (Node | string)[] {
+    return names.flatMap((name, i) => {
+      const separator = i === 0 ? [] : [i === names.length - 1 ? ' and ' : ', ']
+      return [...separator, strong(name)]
+    })
+  }
+
+  class SkillsAsk extends HTMLElement {
+    connectedCallback() {
+      this.setUpShuffle()
+      this.setUpQuestions()
+    }
+
+    setUpShuffle() {
+      const grid = this.querySelector<HTMLElement>('[data-grid]')!
+      const pool = this.querySelector<HTMLElement>('[data-pool]')!
+      const button = this.querySelector<HTMLButtonElement>('[data-shuffle]')!
+      const icon = this.querySelector<SVGElement>('[data-shuffle-icon]')!
+      const status = this.querySelector<HTMLElement>('[data-shuffle-status]')!
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+      let busy = false
+
+      /** Deals one tool from each category in turn, so every draw is a mix */
+      const draw = () => {
+        const piles = new Map<string, HTMLElement[]>()
+        for (const tile of pool.children as HTMLCollectionOf<HTMLElement>) {
+          const category = tile.dataset.category ?? ''
+          piles.set(category, [...(piles.get(category) ?? []), tile])
+        }
+        const deck = shuffled([...piles.values()].map(shuffled))
+        const picks: HTMLElement[] = []
+        while (picks.length < DRAW && deck.some((pile) => pile.length)) {
+          for (const pile of deck) {
+            const tile = pile.pop()
+            if (tile && picks.length < DRAW) picks.push(tile)
+          }
+        }
+        return picks
+      }
+
+      button.addEventListener('click', async () => {
+        if (busy) return
+        busy = true
+        const animate = !reducedMotion.matches
+        const old = [...grid.children] as HTMLElement[]
+        const picks = draw()
+
+        if (animate) {
+          icon.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(180deg)' }], {
+            duration: 400,
+            easing: 'ease-in-out'
+          })
+          const out = old.map((tile, i) =>
+            tile.animate(
+              [
+                { opacity: 1, transform: 'none' },
+                { opacity: 0, transform: 'scale(0.9)' }
+              ],
+              { duration: 140, delay: i * 10, easing: 'ease-in', fill: 'forwards' }
+            )
+          )
+          await Promise.all(out.map((animation) => animation.finished))
+          out.forEach((animation) => animation.cancel())
+        }
+
+        pool.append(...old)
+        grid.append(...picks)
+        if (animate) {
+          picks.forEach((tile, i) =>
+            tile.animate(
+              [
+                { opacity: 0, transform: 'translateY(8px) scale(0.9)' },
+                { opacity: 1, transform: 'none' }
+              ],
+              {
+                duration: 320,
+                delay: i * 35,
+                easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)',
+                fill: 'backwards'
+              }
+            )
+          )
+        }
+        const shown = picks.filter((tile) => tile.offsetParent !== null)
+        status.textContent = `Now showing ${shown.map((tile) => tile.dataset.name).join(', ')}`
+        busy = false
+      })
+
+      this.querySelector<HTMLElement>('[data-shuffle-wrap]')!.hidden = false
+    }
+
+    setUpQuestions() {
+      const form = this.querySelector<HTMLFormElement>('[data-form]')!
+      const input = this.querySelector<HTMLInputElement>('[data-input]')!
+      const answer = this.querySelector<HTMLElement>('[data-answer]')!
+      const index: IndexedTool[] = JSON.parse(
+        this.querySelector<HTMLScriptElement>('[data-index]')!.textContent ?? '[]'
+      )
+      const keepCase = new Set([...index.map((tool) => tool.name), ...PROPER_NOUNS])
+      let timer: number | undefined
+
+      const render = () => {
+        const terms = questionTerms(input.value)
+        answer.replaceChildren()
+        if (terms.length === 0) return
+
+        const box = element('div', 'flex flex-col gap-y-2.5 rounded-xl border p-3 text-sm')
+        const matches = rankTools(index, terms)
+        const query = terms.join(' ')
+
+        if (matches.length === 0) {
+          const link = element('a', 'underline', 'ask me on LinkedIn')
+          link.setAttribute('href', LINKEDIN)
+          link.setAttribute('target', '_blank')
+          link.setAttribute('rel', 'noopener noreferrer')
+          box.append(
+            element(
+              'p',
+              'text-muted-foreground',
+              "That's not on my list yet. If you're curious, ",
+              link,
+              '!'
+            )
+          )
+          answer.append(box)
+          return
+        }
+
+        // "How do you host things?" gets no "Yes!"
+        const yes = /^(how|what|which|where|why|when|who)\b/i.test(input.value.trim())
+          ? ''
+          : 'Yes! '
+        const top = matches[0]
+        const text =
+          matches.length === 1
+            ? element(
+                'p',
+                'text-muted-foreground',
+                `${yes}I use `,
+                strong(top.name),
+                ` (${lowerFirst(top.description, keepCase)}). It's in my ${top.category} toolbox.`
+              )
+            : element(
+                'p',
+                'text-muted-foreground',
+                `${yes}${matches.length} of my tools fit, like `,
+                ...nameList(matches.slice(0, 3).map((tool) => tool.name)),
+                '.'
+              )
+        box.append(text)
+
+        const list = element('div', 'flex flex-wrap gap-1.5')
+        for (const tool of matches.slice(0, MAX_RESULTS)) {
+          const pill = element(
+            'a',
+            'rounded-full border px-2.5 py-1 text-xs text-foreground no-underline transition-colors hover:border-foreground/40',
+            tool.name,
+            element('span', 'text-muted-foreground', ` · ${tool.category}`)
+          )
+          pill.setAttribute('href', aboutSearch(tool.name))
+          list.append(pill)
+        }
+        box.append(list)
+
+        const more = element(
+          'a',
+          'w-fit text-xs text-muted-foreground underline',
+          matches.length > MAX_RESULTS
+            ? `See all ${matches.length} on the About page`
+            : `See ${matches.length === 1 ? 'it' : 'them'} on the About page`
+        )
+        more.setAttribute('href', aboutSearch(query))
+        box.append(more)
+        answer.append(box)
+      }
+
+      input.addEventListener('input', () => {
+        window.clearTimeout(timer)
+        timer = window.setTimeout(render, 150)
+      })
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          input.value = ''
+          render()
+        }
+      })
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        window.clearTimeout(timer)
+        render()
+      })
+
+      for (const suggestion of this.querySelectorAll<HTMLButtonElement>('[data-suggestion]')) {
+        suggestion.addEventListener('click', () => {
+          input.value = suggestion.textContent?.trim() ?? ''
+          window.clearTimeout(timer)
+          render()
+        })
+      }
+      this.querySelector<HTMLElement>('[data-suggestions-wrap]')!.hidden = false
+    }
+  }
+
+  customElements.define('skills-ask', SkillsAsk)
+</script>

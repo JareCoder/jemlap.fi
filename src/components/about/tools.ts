@@ -15,6 +15,13 @@ export interface Tool {
   color?: string
   /** Extra search terms that aren't in the name or description */
   keywords?: string
+  /** A favourite: the front page Skills section opens with 12 of these, picked at random */
+  featured?: boolean
+}
+
+/** Lowercase text that the tool search matches against */
+export function toolSearchText(tool: Tool): string {
+  return [tool.name, tool.description, tool.keywords].join(' ').toLowerCase()
 }
 
 export interface ToolCategory {
@@ -36,6 +43,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'TypeScript',
+        featured: true,
         description: 'Web & backend',
         href: 'https://www.typescriptlang.org/',
         icon: import('@/assets/tools/typescript.svg?raw'),
@@ -52,6 +60,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Python',
+        featured: true,
         description: 'AI, APIs & scripts',
         href: 'https://www.python.org/',
         icon: import('@/assets/tools/python.svg?raw'),
@@ -61,6 +70,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Dart',
+        featured: true,
         description: 'Flutter apps',
         href: 'https://dart.dev/',
         icon: import('@/assets/tools/dart.svg?raw'),
@@ -125,6 +135,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Flutter',
+        featured: true,
         description: 'Mobile apps',
         href: 'https://flutter.dev/',
         icon: import('@/assets/tools/flutter.svg?raw'),
@@ -133,6 +144,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'React',
+        featured: true,
         description: 'UI library',
         href: 'https://react.dev/',
         icon: import('@/assets/tools/react.svg?raw'),
@@ -164,6 +176,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Astro',
+        featured: true,
         description: 'Web framework',
         href: 'https://astro.build/',
         icon: import('@/assets/tools/astro.svg?raw'),
@@ -195,6 +208,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'FastAPI',
+        featured: true,
         description: 'Python APIs',
         href: 'https://fastapi.tiangolo.com/',
         icon: import('@/assets/tools/fastapi.svg?raw'),
@@ -212,6 +226,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Serverpod',
+        featured: true,
         description: 'Dart backend',
         href: 'https://serverpod.dev/',
         icon: import('@/assets/tools/serverpod.svg?raw'),
@@ -299,6 +314,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Claude Code',
+        featured: true,
         description: 'AI coding CLI',
         href: 'https://claude.com/claude-code',
         icon: import('@/assets/tools/claude.svg?raw'),
@@ -329,6 +345,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'MCP',
+        featured: true,
         description: 'AI tool servers',
         href: 'https://modelcontextprotocol.io/',
         icon: import('@/assets/tools/mcp.svg?raw'),
@@ -374,6 +391,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'vLLM',
+        featured: true,
         description: 'LLM inference',
         href: 'https://docs.vllm.ai/',
         icon: import('@/assets/tools/vllm.svg?raw'),
@@ -382,6 +400,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Ollama',
+        featured: true,
         description: 'Local LLMs',
         href: 'https://ollama.com/',
         icon: import('@/assets/tools/ollama.svg?raw'),
@@ -428,11 +447,12 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'AWS',
+        featured: true,
         description: 'Cloud platform',
         href: 'https://aws.amazon.com/',
         icon: import('@/assets/tools/aws.svg?raw'),
         color: '#FF9900',
-        keywords: 'amazon web services'
+        keywords: 'amazon web services hosting'
       },
       {
         name: 'Azure',
@@ -440,15 +460,16 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://azure.microsoft.com/',
         icon: import('@/assets/tools/azure.svg?raw'),
         color: '#0078D4',
-        keywords: 'microsoft'
+        keywords: 'microsoft hosting'
       },
       {
         name: 'Google Cloud',
+        featured: true,
         description: 'Cloud platform',
         href: 'https://cloud.google.com/',
         icon: import('@/assets/tools/gcp.svg?raw'),
         color: '#4285F4',
-        keywords: 'gcp text-to-speech'
+        keywords: 'gcp text-to-speech hosting'
       },
       {
         name: 'Oracle Cloud',
@@ -456,15 +477,16 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.oracle.com/cloud/',
         icon: import('@/assets/tools/oracle.svg?raw'),
         color: '#C74634',
-        keywords: 'oci'
+        keywords: 'oci hosting'
       },
       {
         name: 'UpCloud',
+        featured: true,
         description: 'European cloud',
         href: 'https://upcloud.com/',
         icon: import('@/assets/tools/upcloud.svg?raw'),
         color: '#7B00FF',
-        keywords: 'finland finnish europe vps servers'
+        keywords: 'finland finnish europe vps servers hosting'
       },
       {
         name: 'Firebase',
@@ -507,6 +529,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'Linux',
+        featured: true,
         description: 'Servers & desktops',
         href: 'https://www.kernel.org/',
         icon: import('@/assets/tools/linux.svg?raw'),
@@ -523,11 +546,12 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Docker',
+        featured: true,
         description: 'Containers',
         href: 'https://www.docker.com/',
         icon: import('@/assets/tools/docker.svg?raw'),
         color: '#2496ED',
-        keywords: 'devops compose docker hub'
+        keywords: 'devops compose docker hub self-hosting'
       },
       {
         name: 'LXC',
@@ -550,7 +574,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://nginx.org/',
         icon: import('@/assets/tools/nginx.svg?raw'),
         color: '#009639',
-        keywords: 'reverse proxy http networking rtmp streaming'
+        keywords: 'reverse proxy http networking rtmp streaming web hosting'
       },
       {
         name: 'Apache',
@@ -558,7 +582,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://httpd.apache.org/',
         icon: import('@/assets/tools/apache.svg?raw'),
         color: '#D22128',
-        keywords: 'http'
+        keywords: 'http web hosting'
       },
       {
         name: 'Caddy',
@@ -566,7 +590,7 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://caddyserver.com/',
         icon: import('@/assets/tools/caddy.svg?raw'),
         color: '#1F88C0',
-        keywords: 'reverse proxy http https tls certificates'
+        keywords: 'reverse proxy http https tls certificates web hosting'
       },
       {
         name: 'Tailscale',
@@ -601,6 +625,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'PostgreSQL',
+        featured: true,
         description: 'SQL & vectors (pgvector)',
         href: 'https://www.postgresql.org/',
         icon: import('@/assets/tools/psql.svg?raw'),
@@ -614,7 +639,15 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://www.mysql.com/',
         icon: import('@/assets/tools/mysql.svg?raw'),
         color: '#4479A1',
-        keywords: 'sql mariadb'
+        keywords: 'sql'
+      },
+      {
+        name: 'MariaDB',
+        description: 'MySQL-compatible database',
+        href: 'https://mariadb.org/',
+        icon: import('@/assets/tools/mariadb.svg?raw'),
+        color: '#2E7D9A',
+        keywords: 'sql mysql fork'
       },
       {
         name: 'SQLite',
@@ -633,7 +666,17 @@ export const toolCategories: ToolCategory[] = [
         keywords: 'nosql mongoose'
       },
       {
+        name: 'Redis',
+        featured: true,
+        description: 'Cache & key-value store',
+        href: 'https://redis.io/',
+        icon: import('@/assets/tools/redis.svg?raw'),
+        color: '#FF4438',
+        keywords: 'database caching in-memory nosql queues pub/sub sessions valkey'
+      },
+      {
         name: 'S3',
+        featured: true,
         description: 'Object storage',
         href: 'https://en.wikipedia.org/wiki/Amazon_S3',
         icon: import('@/assets/tools/s3.svg?raw'),

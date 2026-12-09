@@ -35,10 +35,12 @@ There are no tests. `npm run build` is the verification step.
 - All new additions go through a feature branch and a pull request. Never commit or push directly
   to `main`.
 - Always get Jesse's confirmation for a PR before merging it.
-- Always prioritize a separate git worktree for new work, because several sessions may use this
-  repo at once. Never switch branches in a checkout another session could be using. Create one with
-  `git worktree add -b <branch> ../jemlap.fi-<branch> <base>`, run `npm install` there, and give its
-  dev server a free port, such as `npx astro dev --port 4322`.
+- Always start new work in a separate worktree, because several sessions may use this repo at
+  once. Never switch branches in a checkout another session could be using.
+- Create the worktree with Claude Code's EnterWorktree tool and a name, not with `git worktree add`
+  by hand. It makes `.claude/worktrees/<name>` (gitignored) on a `worktree-<name>` branch. Run
+  `npm install` there and give its dev server a free port, such as `npx astro dev --port 4322`.
+- Once the PR is merged, remove the worktree and delete its branch, locally and on GitHub.
 
 ## Where content goes
 
@@ -47,15 +49,16 @@ There are no tests. `npm run build` is the verification step.
 | Site title, author, description, header menu, footer, integrations (Waline, Pagefind, links logbook) | `src/site.config.ts` |
 | Blog posts | `src/content/blog/<slug>/index.md` (or `.mdx`), with the post's images in the same folder |
 | Blog frontmatter schema | `src/content.config.ts` |
-| Home page: intro, experience, education, skills | `src/pages/index.astro` (hardcoded in the page) |
+| Home page: intro, experience, education | `src/pages/index.astro` (hardcoded in the page) |
+| Home page Skills: tool shuffle, "Ask what I know" box and suggested questions | Opening set: `featured: true` on tools in `src/components/about/tools.ts`. Draw size and suggested questions: `src/components/home/SkillsAsk.astro` |
 | Projects list | `src/pages/projects/index.astro` (arrays passed to `ProjectSection`) |
 | About page: bio, hobbies, social links, website history timeline | `src/pages/about/index.astro` |
-| About page tools & skills (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
+| Tools & skills for the About page and the front page (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
 | Links page data: recommended courses, friends, other links | `public/links.json` |
 | Links page layout | `src/pages/links/index.astro` |
 | Legal pages | `src/pages/terms/*.md` |
 | Avatar and imported images | `src/assets/` |
-| Tool icons for the About page | `src/assets/tools/*.svg` |
+| Tool icons for the About page and the front page | `src/assets/tools/*.svg` |
 | Experience and education card logos (192px tiles, shown as circles, keep the mark inside the circle) | `src/assets/logos/` |
 | Project card images | `src/assets/projects/` (referenced by filename via the `image` prop) |
 | Favicons and static files served as-is | `public/` |
