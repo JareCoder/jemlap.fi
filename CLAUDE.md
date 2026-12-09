@@ -35,10 +35,12 @@ There are no tests. `npm run build` is the verification step.
 - All new additions go through a feature branch and a pull request. Never commit or push directly
   to `main`.
 - Always get Jesse's confirmation for a PR before merging it.
-- Always prioritize a separate git worktree for new work, because several sessions may use this
-  repo at once. Never switch branches in a checkout another session could be using. Create one with
-  `git worktree add -b <branch> ../jemlap.fi-<branch> <base>`, run `npm install` there, and give its
-  dev server a free port, such as `npx astro dev --port 4322`.
+- Always start new work in a separate worktree, because several sessions may use this repo at
+  once. Never switch branches in a checkout another session could be using.
+- Create the worktree with Claude Code's EnterWorktree tool and a name, not with `git worktree add`
+  by hand. It makes `.claude/worktrees/<name>` (gitignored) on a `worktree-<name>` branch. Run
+  `npm install` there and give its dev server a free port, such as `npx astro dev --port 4322`.
+- Once the PR is merged, remove the worktree and delete its branch, locally and on GitHub.
 
 ## Where content goes
 
@@ -56,7 +58,7 @@ There are no tests. `npm run build` is the verification step.
 | Links page layout | `src/pages/links/index.astro` |
 | Legal pages | `src/pages/terms/*.md` |
 | Avatar and imported images | `src/assets/` |
-| Tool icons for the About page | `src/assets/tools/*.svg` |
+| Tool icons for the About page and the front page | `src/assets/tools/*.svg` |
 | Experience and education card logos (192px tiles, shown as circles, keep the mark inside the circle) | `src/assets/logos/` |
 | Project card images | `src/assets/projects/` (referenced by filename via the `image` prop) |
 | Favicons and static files served as-is | `public/` |
