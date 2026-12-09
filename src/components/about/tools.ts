@@ -285,6 +285,13 @@ export const toolCategories: ToolCategory[] = [
         icon: import('@/assets/tools/vllm.svg?raw'),
         color: '#30A2FF',
         keywords: 'ai llm serving models gpu self-hosting'
+      },
+      {
+        name: 'ElevenLabs API',
+        description: 'AI voice & speech',
+        href: 'https://elevenlabs.io/developers',
+        icon: import('@/assets/tools/elevenlabs.svg?raw'),
+        keywords: 'ai text to speech tts voice audio api'
       }
     ]
   },
