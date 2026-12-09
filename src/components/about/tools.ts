@@ -70,6 +70,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Dart',
+        featured: true,
         description: 'Flutter apps',
         href: 'https://dart.dev/',
         icon: import('@/assets/tools/dart.svg?raw'),
@@ -160,7 +161,6 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Svelte',
-        featured: true,
         description: 'Web framework',
         href: 'https://svelte.dev/',
         icon: import('@/assets/tools/svelte.svg?raw'),
@@ -193,6 +193,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Node.js',
+        featured: true,
         description: 'JavaScript runtime',
         href: 'https://nodejs.org/',
         icon: import('@/assets/tools/nodejs.svg?raw'),
@@ -226,6 +227,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Serverpod',
+        featured: true,
         description: 'Dart backend',
         href: 'https://serverpod.dev/',
         icon: import('@/assets/tools/serverpod.svg?raw'),
@@ -344,6 +346,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'MCP',
+        featured: true,
         description: 'AI tool servers',
         href: 'https://modelcontextprotocol.io/',
         icon: import('@/assets/tools/mcp.svg?raw'),
@@ -398,6 +401,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Ollama',
+        featured: true,
         description: 'Local LLMs',
         href: 'https://ollama.com/',
         icon: import('@/assets/tools/ollama.svg?raw'),
@@ -453,7 +457,6 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Azure',
-        featured: true,
         description: 'Cloud platform',
         href: 'https://azure.microsoft.com/',
         icon: import('@/assets/tools/azure.svg?raw'),
@@ -479,6 +482,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'UpCloud',
+        featured: true,
         description: 'European cloud',
         href: 'https://upcloud.com/',
         icon: import('@/assets/tools/upcloud.svg?raw'),
@@ -622,6 +626,7 @@ export const toolCategories: ToolCategory[] = [
     tools: [
       {
         name: 'PostgreSQL',
+        featured: true,
         description: 'SQL & vectors (pgvector)',
         href: 'https://www.postgresql.org/',
         icon: import('@/assets/tools/psql.svg?raw'),
@@ -655,6 +660,7 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'S3',
+        featured: true,
         description: 'Object storage',
         href: 'https://en.wikipedia.org/wiki/Amazon_S3',
         icon: import('@/assets/tools/s3.svg?raw'),
@@ -703,7 +709,6 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'Blender',
-        featured: true,
         description: '3D modeling & animation',
         href: 'https://www.blender.org/',
         icon: import('@/assets/tools/blender.svg?raw'),
@@ -728,7 +733,6 @@ export const toolCategories: ToolCategory[] = [
       },
       {
         name: 'DaVinci Resolve',
-        featured: true,
         description: 'Video editing',
         href: 'https://www.blackmagicdesign.com/products/davinciresolve/',
         icon: import('@/assets/tools/resolve.svg?raw'),
