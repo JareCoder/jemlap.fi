@@ -1,0 +1,140 @@
+---
+import { Icon } from 'astro-pure/user'
+
+import { toolCategories } from './tools'
+import ToolSection from './ToolSection.astro'
+
+const total = toolCategories.reduce((sum, category) => sum + category.tools.length, 0)
+---
+
+<tool-explorer class='not-prose flex flex-col gap-y-5'>
+  {/* Hidden until the script runs, so without JavaScript every tool just shows */}
+  <div data-filters hidden>
+    <div class='flex flex-col gap-y-3'>
+      <label class='relative block'>
+        <span class='sr-only'>Search tools</span>
+        <Icon
+          name='search'
+          class='pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground'
+        />
+        <input
+          type='search'
+          placeholder={`Search ${total} tools, like "database" or "C#"`}
+          autocomplete='off'
+          spellcheck='false'
+          class='w-full rounded-xl border bg-muted py-2.5 pe-3 ps-9 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40'
+          data-search-input
+        />
+      </label>
+      <div class='flex flex-wrap gap-1.5' role='group' aria-label='Filter by category'>
+        <button type='button' class='chip' data-chip='all' aria-pressed='true'>
+          All
+        </button>
+        {toolCategories.map((category) => (
+          <button type='button' class='chip' data-chip={category.id} aria-pressed='false'>
+            {category.chip}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class='sr-only' aria-live='polite' data-status></p>
+
+  <div class='flex flex-col gap-y-4'>
+    {toolCategories.map((category) => (
+      <ToolSection category={category} />
+    ))}
+  </div>
+
+  <p
+    class='rounded-xl border border-dashed p-6 text-center text-muted-foreground'
+    data-empty
+    hidden
+  >
+    Nothing here yet. Try another search or category.
+  </p>
+</tool-explorer>
+
+<style>
+  .chip {
+    border: 1px solid hsl(var(--border));
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8125rem;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .chip:hover {
+    border-color: hsl(var(--foreground) / 0.4);
+    color: hsl(var(--foreground));
+  }
+  .chip[aria-pressed='true'] {
+    border-color: hsl(var(--foreground));
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  class ToolExplorer extends HTMLElement {
+    connectedCallback() {
+      const filters = this.querySelector<HTMLElement>('[data-filters]')!
+      const input = this.querySelector<HTMLInputElement>('[data-search-input]')!
+      const chips = [...this.querySelectorAll<HTMLButtonElement>('[data-chip]')]
+      const sections = [...this.querySelectorAll<HTMLElement>('.tool-section')]
+      const empty = this.querySelector<HTMLElement>('[data-empty]')!
+      const status = this.querySelector<HTMLElement>('[data-status]')!
+      let category = 'all'
+
+      const update = () => {
+        const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+        const filtering = terms.length > 0 || category !== 'all'
+        let shown = 0
+
+        for (const section of sections) {
+          const tools = [...section.querySelectorAll<HTMLElement>('[data-search]')]
+          const inCategory = category === 'all' || section.dataset.category === category
+          let matches = 0
+          for (const tool of tools) {
+            const text = tool.dataset.search ?? ''
+            const match = inCategory && terms.every((term) => text.includes(term))
+            tool.style.display = match ? '' : 'none'
+            if (match) matches++
+          }
+          section.style.display = matches ? '' : 'none'
+          const count = section.querySelector<HTMLElement>('[data-count]')!
+          count.textContent = filtering ? `${matches}/${tools.length}` : `${tools.length}`
+          shown += matches
+        }
+
+        empty.hidden = shown > 0
+        status.textContent = filtering ? `${shown} ${shown === 1 ? 'tool' : 'tools'} shown` : ''
+      }
+
+      for (const chip of chips) {
+        chip.addEventListener('click', () => {
+          category = chip.dataset.chip ?? 'all'
+          for (const other of chips) other.setAttribute('aria-pressed', String(other === chip))
+          update()
+        })
+      }
+      input.addEventListener('input', update)
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          input.value = ''
+          update()
+        }
+      })
+
+      filters.hidden = false
+    }
+  }
+
+  customElements.define('tool-explorer', ToolExplorer)
+</script>

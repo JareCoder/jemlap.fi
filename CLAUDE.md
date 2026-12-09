@@ -49,7 +49,8 @@ There are no tests. `npm run build` is the verification step.
 | Blog frontmatter schema | `src/content.config.ts` |
 | Home page: intro, experience, education, skills | `src/pages/index.astro` (hardcoded in the page) |
 | Projects list | `src/pages/projects/index.astro` (arrays passed to `ProjectSection`) |
-| About page: bio, hobbies, tools, social links, website history timeline | `src/pages/about/index.astro` |
+| About page: bio, hobbies, social links, website history timeline | `src/pages/about/index.astro` |
+| About page tools & skills (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
 | Links page data: recommended courses, friends, other links | `public/links.json` |
 | Links page layout | `src/pages/links/index.astro` |
 | Legal pages | `src/pages/terms/*.md` |

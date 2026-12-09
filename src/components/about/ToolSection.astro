@@ -5,102 +5,81 @@ import { Image } from 'astro:assets'
 import { Svg } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
 
-type Icon = Promise<typeof import('*.svg?raw')> | ImageMetadata
+import type { ToolCategory } from './tools'
 
 interface Props {
   class?: string
-  title: string
-  /** One line on what the tools in this group are used for */
-  description?: string
-  tools: {
-    name: string
-    description: string
-    href: string
-    icon: Icon
-    darkIcon?: Icon
-    /** Brand color, used for the hover highlight */
-    color?: string
-  }[]
-  /** Related skills shown as pills under the tools */
-  skills?: string[]
+  category: ToolCategory
 }
 
-const { class: className, title, description, tools, skills, ...props } = Astro.props
+const { class: className, category, ...props } = Astro.props
+const { id, title, description, tools } = category
 
 function isImageMetadata(obj: unknown): obj is ImageMetadata {
   return typeof obj === 'object' && obj !== null && 'src' in obj
+}
+
+function searchText(tool: ToolCategory['tools'][number]) {
+  return [tool.name, tool.description, tool.keywords].join(' ').toLowerCase()
 }
 ---
 
 <div
   class={cn('tool-section not-prose flex flex-col gap-y-3 rounded-xl border p-3 sm:p-4', className)}
+  data-category={id}
   {...props}
 >
-  <div class='flex items-start justify-between gap-x-3 px-1.5'>
+  <div class='flex items-start justify-between gap-x-3 px-1'>
     <div class='flex flex-col gap-y-0.5'>
       <div class='text-lg font-medium text-foreground'>{title}</div>
-      {description && <div class='text-sm text-muted-foreground'>{description}</div>}
+      <div class='text-sm text-muted-foreground'>{description}</div>
     </div>
     <span
       class='mt-1 shrink-0 rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground'
-      title={`${tools.length} tools`}
+      data-count
+      data-total={tools.length}
     >
       {tools.length}
     </span>
   </div>
 
-  <div class='grid grid-cols-2 gap-1 sm:gap-2 lg:grid-cols-3'>
+  <div class='grid grid-cols-2 gap-1 md:grid-cols-3 xl:grid-cols-4'>
     {tools.map((tool) => (
       <a
-        class='tool group text-sm leading-normal no-underline'
+        class='tool group text-sm leading-tight no-underline'
         href={tool.href}
         id={tool.name}
         target='_blank'
         rel='noopener noreferrer'
+        data-search={searchText(tool)}
         style={tool.color ? `--tool-color: ${tool.color}` : undefined}
       >
-        <div class='tool-inner flex items-center gap-x-2 rounded-lg border border-transparent px-1 py-1 sm:gap-x-3 sm:px-1.5'>
+        <div class='tool-inner flex items-center gap-x-2.5 rounded-lg border border-transparent p-1'>
           {[tool.icon, tool.darkIcon].map((icon, i) => {
             if (!icon) return null
             const visibility = tool.darkIcon ? (i === 0 ? 'dark:hidden' : 'hidden dark:block') : ''
             return isImageMetadata(icon) ? (
-              <div
-                class={cn(
-                  'tool-icon size-9 shrink-0 rounded-lg bg-card p-2 sm:size-10',
-                  visibility
-                )}
-              >
+              <div class={cn('tool-icon size-9 shrink-0 rounded-lg bg-card p-1.5', visibility)}>
                 <Image src={icon} alt={tool.name} class='h-full w-full object-contain' />
               </div>
             ) : (
               <Svg
                 src={icon}
                 class={cn(
-                  'tool-icon size-9 shrink-0 rounded-lg bg-card fill-foreground p-2 sm:size-10',
+                  'tool-icon size-9 shrink-0 rounded-lg bg-card fill-foreground p-1.5',
                   visibility
                 )}
               />
             )
           })}
-          <div class='flex min-w-0 flex-col max-sm:text-xs'>
+          <div class='flex min-w-0 flex-col gap-y-0.5'>
             <div class='font-medium text-foreground'>{tool.name}</div>
-            <div class='font-normal text-muted-foreground'>{tool.description}</div>
+            <div class='text-xs font-normal text-muted-foreground'>{tool.description}</div>
           </div>
         </div>
       </a>
     ))}
   </div>
-
-  {skills && skills.length > 0 && (
-    <div class='mx-1.5 flex flex-wrap items-center gap-1.5 border-t border-dashed pt-3'>
-      <span class='me-1 text-xs uppercase tracking-wider text-muted-foreground'>Also</span>
-      {skills.map((skill) => (
-        <span class='rounded-full border bg-muted px-2.5 py-0.5 text-xs text-foreground'>
-          {skill}
-        </span>
-      ))}
-    </div>
-  )}
 </div>
 
 <style>

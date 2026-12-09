@@ -1,0 +1,471 @@
+import type { ImageMetadata } from 'astro'
+
+export type ToolIcon = Promise<typeof import('*.svg?raw')> | ImageMetadata
+
+export interface Tool {
+  name: string
+  description: string
+  href: string
+  icon: ToolIcon
+  darkIcon?: ToolIcon
+  /** Brand color, used for the hover highlight */
+  color?: string
+  /** Extra search terms that aren't in the name or description */
+  keywords?: string
+}
+
+export interface ToolCategory {
+  /** Used as the filter value */
+  id: string
+  title: string
+  /** Short label for the filter chip */
+  chip: string
+  description: string
+  tools: Tool[]
+}
+
+export const toolCategories: ToolCategory[] = [
+  {
+    id: 'languages',
+    title: 'Languages',
+    chip: 'Languages',
+    description: 'What the code is written in',
+    tools: [
+      {
+        name: 'TypeScript',
+        description: 'Web & backend',
+        href: 'https://www.typescriptlang.org/',
+        icon: import('@/assets/tools/typescript.svg?raw'),
+        color: '#3178C6',
+        keywords: 'ts javascript frontend'
+      },
+      {
+        name: 'JavaScript',
+        description: 'Web & backend',
+        href: 'https://developer.mozilla.org/docs/Web/JavaScript',
+        icon: import('@/assets/tools/javascript.svg?raw'),
+        color: '#F7DF1E',
+        keywords: 'js frontend'
+      },
+      {
+        name: 'Python',
+        description: 'Scripts & tooling',
+        href: 'https://www.python.org/',
+        icon: import('@/assets/tools/python.svg?raw'),
+        color: '#3776AB',
+        keywords: 'py automation'
+      },
+      {
+        name: 'Dart',
+        description: 'Flutter apps',
+        href: 'https://dart.dev/',
+        icon: import('@/assets/tools/dart.svg?raw'),
+        color: '#0175C2',
+        keywords: 'mobile serverpod'
+      },
+      {
+        name: 'C#',
+        description: '.NET & Unity',
+        href: 'https://learn.microsoft.com/dotnet/csharp/',
+        icon: import('@/assets/tools/csharp.svg?raw'),
+        color: '#9B4F96',
+        keywords: 'csharp dotnet game'
+      },
+      {
+        name: 'C++',
+        description: 'Unreal & systems',
+        href: 'https://isocpp.org/',
+        icon: import('@/assets/tools/cplusplus.svg?raw'),
+        color: '#659AD2',
+        keywords: 'cpp unreal game'
+      },
+      {
+        name: 'Java',
+        description: 'General purpose',
+        href: 'https://dev.java/',
+        icon: import('@/assets/tools/java.svg?raw'),
+        color: '#EA2D2E',
+        keywords: 'jvm'
+      },
+      {
+        name: 'Bash',
+        description: 'Linux scripting',
+        href: 'https://www.gnu.org/software/bash/',
+        icon: import('@/assets/tools/bash.svg?raw'),
+        color: '#4EAA25',
+        keywords: 'shell terminal automation'
+      },
+      {
+        name: 'PowerShell',
+        description: 'Windows scripting',
+        href: 'https://learn.microsoft.com/powershell/',
+        icon: import('@/assets/tools/powershell.svg?raw'),
+        color: '#5391FE',
+        keywords: 'shell terminal automation microsoft'
+      }
+    ]
+  },
+  {
+    id: 'frameworks',
+    title: 'Frameworks & Libraries',
+    chip: 'Frameworks',
+    description: 'Web, mobile and backend apps',
+    tools: [
+      {
+        name: 'Flutter',
+        description: 'Mobile apps',
+        href: 'https://flutter.dev/',
+        icon: import('@/assets/tools/flutter.svg?raw'),
+        color: '#02569B',
+        keywords: 'dart ios android cross-platform'
+      },
+      {
+        name: 'React',
+        description: 'UI library',
+        href: 'https://react.dev/',
+        icon: import('@/assets/tools/react.svg?raw'),
+        color: '#61DAFB',
+        keywords: 'frontend vite javascript typescript'
+      },
+      {
+        name: 'Next.js',
+        description: 'React framework',
+        href: 'https://nextjs.org/',
+        icon: import('@/assets/tools/nextjs.svg?raw'),
+        keywords: 'frontend react vercel'
+      },
+      {
+        name: 'Astro',
+        description: 'Web framework',
+        href: 'https://astro.build/',
+        icon: import('@/assets/tools/astro.svg?raw'),
+        color: '#BC52EE',
+        keywords: 'frontend static site'
+      },
+      {
+        name: 'Tailwind CSS',
+        description: 'Styling',
+        href: 'https://tailwindcss.com/',
+        icon: import('@/assets/tools/tailwind.svg?raw'),
+        color: '#06B6D4',
+        keywords: 'css frontend design'
+      },
+      {
+        name: 'Node.js',
+        description: 'JavaScript runtime',
+        href: 'https://nodejs.org/',
+        icon: import('@/assets/tools/nodejs.svg?raw'),
+        color: '#5FA04E',
+        keywords: 'backend api javascript typescript'
+      },
+      {
+        name: '.NET',
+        description: 'C# apps & APIs',
+        href: 'https://dotnet.microsoft.com/',
+        icon: import('@/assets/tools/dotnet.svg?raw'),
+        color: '#512BD4',
+        keywords: 'dotnet csharp backend api microsoft'
+      },
+      {
+        name: 'Serverpod',
+        description: 'Dart backend',
+        href: 'https://serverpod.dev/',
+        icon: import('@/assets/tools/serverpod.svg?raw'),
+        color: '#106BFE',
+        keywords: 'dart flutter backend api'
+      }
+    ]
+  },
+  {
+    id: 'development',
+    title: 'Development',
+    chip: 'Development',
+    description: 'Where the code gets written',
+    tools: [
+      {
+        name: 'VS Code',
+        description: 'Code editor',
+        href: 'https://code.visualstudio.com/',
+        icon: import('@/assets/tools/vscode.svg?raw'),
+        color: '#007ACC',
+        keywords: 'ide visual studio microsoft'
+      },
+      {
+        name: 'Git',
+        description: 'Version control',
+        href: 'https://git-scm.com/',
+        icon: import('@/assets/tools/git.svg?raw'),
+        color: '#F03C2E',
+        keywords: 'vcs'
+      },
+      {
+        name: 'GitHub',
+        description: 'Code hosting & CI',
+        href: 'https://github.com/',
+        icon: import('@/assets/tools/github.svg?raw'),
+        keywords: 'git actions ci/cd devops'
+      },
+      {
+        name: 'Claude Code',
+        description: 'AI pair programmer',
+        href: 'https://claude.com/claude-code',
+        icon: import('@/assets/tools/claude.svg?raw'),
+        color: '#D97757',
+        keywords: 'ai anthropic llm'
+      },
+      {
+        name: 'Nano',
+        description: 'Editing on servers',
+        href: 'https://www.nano-editor.org',
+        icon: import('@/assets/tools/nano.svg?raw'),
+        color: '#CC88FF',
+        keywords: 'text editor terminal linux'
+      },
+      {
+        name: 'Notepad++',
+        description: 'Quick edits',
+        href: 'https://notepad-plus-plus.org/',
+        icon: import('@/assets/tools/notepad.svg?raw'),
+        color: '#90E59A',
+        keywords: 'text editor windows'
+      }
+    ]
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & Hosting',
+    chip: 'Cloud',
+    description: "Platforms I've deployed and run things on",
+    tools: [
+      {
+        name: 'AWS',
+        description: 'Cloud platform',
+        href: 'https://aws.amazon.com/',
+        icon: import('@/assets/tools/aws.svg?raw'),
+        color: '#FF9900',
+        keywords: 'amazon web services'
+      },
+      {
+        name: 'Azure',
+        description: 'Cloud platform',
+        href: 'https://azure.microsoft.com/',
+        icon: import('@/assets/tools/azure.svg?raw'),
+        color: '#0078D4',
+        keywords: 'microsoft'
+      },
+      {
+        name: 'Google Cloud',
+        description: 'Cloud platform',
+        href: 'https://cloud.google.com/',
+        icon: import('@/assets/tools/gcp.svg?raw'),
+        color: '#4285F4',
+        keywords: 'gcp'
+      },
+      {
+        name: 'Oracle Cloud',
+        description: 'Cloud platform',
+        href: 'https://www.oracle.com/cloud/',
+        icon: import('@/assets/tools/oracle.svg?raw'),
+        color: '#C74634',
+        keywords: 'oci'
+      },
+      {
+        name: 'Firebase',
+        description: 'App backend',
+        href: 'https://firebase.google.com/',
+        icon: import('@/assets/tools/firebase.svg?raw'),
+        color: '#DD2C00',
+        keywords: 'database auth google mobile'
+      },
+      {
+        name: 'Vercel',
+        description: 'Web hosting',
+        href: 'https://vercel.com/',
+        icon: import('@/assets/tools/vercel.svg?raw'),
+        keywords: 'deploy serverless'
+      },
+      {
+        name: 'Cloudflare',
+        description: 'DNS, CDN & security',
+        href: 'https://www.cloudflare.com/',
+        icon: import('@/assets/tools/cloudflare.svg?raw'),
+        color: '#F38020',
+        keywords: 'networking'
+      }
+    ]
+  },
+  {
+    id: 'servers',
+    title: 'Servers & Databases',
+    chip: 'Servers',
+    description: 'Keeping things running, on-site or in the cloud',
+    tools: [
+      {
+        name: 'Linux',
+        description: 'Servers & desktops',
+        href: 'https://www.kernel.org/',
+        icon: import('@/assets/tools/linux.svg?raw'),
+        color: '#FCC624',
+        keywords: 'os ubuntu debian sysadmin'
+      },
+      {
+        name: 'Windows',
+        description: 'Servers & desktops',
+        href: 'https://www.microsoft.com/windows-server',
+        icon: import('@/assets/tools/windows11.svg?raw'),
+        color: '#0078D4',
+        keywords: 'os microsoft sysadmin'
+      },
+      {
+        name: 'Docker',
+        description: 'Containers',
+        href: 'https://www.docker.com/',
+        icon: import('@/assets/tools/docker.svg?raw'),
+        color: '#2496ED',
+        keywords: 'devops compose'
+      },
+      {
+        name: 'Ansible',
+        description: 'Automation',
+        href: 'https://www.ansible.com/',
+        icon: import('@/assets/tools/ansible.svg?raw'),
+        color: '#EE0000',
+        keywords: 'devops infrastructure as code'
+      },
+      {
+        name: 'Nginx',
+        description: 'Web server & proxy',
+        href: 'https://nginx.org/',
+        icon: import('@/assets/tools/nginx.svg?raw'),
+        color: '#009639',
+        keywords: 'reverse proxy http'
+      },
+      {
+        name: 'Apache',
+        description: 'Web server',
+        href: 'https://httpd.apache.org/',
+        icon: import('@/assets/tools/apache.svg?raw'),
+        color: '#D22128',
+        keywords: 'http'
+      },
+      {
+        name: 'PostgreSQL',
+        description: 'Database',
+        href: 'https://www.postgresql.org/',
+        icon: import('@/assets/tools/psql.svg?raw'),
+        color: '#4169E1',
+        keywords: 'sql postgres'
+      },
+      {
+        name: 'MySQL',
+        description: 'Database',
+        href: 'https://www.mysql.com/',
+        icon: import('@/assets/tools/mysql.svg?raw'),
+        color: '#4479A1',
+        keywords: 'sql mariadb'
+      },
+      {
+        name: 'MongoDB',
+        description: 'Database',
+        href: 'https://www.mongodb.com/',
+        icon: import('@/assets/tools/mongodb.svg?raw'),
+        color: '#47A248',
+        keywords: 'nosql'
+      },
+      {
+        name: 'Raspberry Pi',
+        description: 'Tinkering & home lab',
+        href: 'https://www.raspberrypi.com/',
+        icon: import('@/assets/tools/raspberrypi.svg?raw'),
+        color: '#A22846',
+        keywords: 'hardware self-hosting'
+      }
+    ]
+  },
+  {
+    id: '3d',
+    title: 'Game Engines & 3D',
+    chip: '3D',
+    description: 'Games, simulations and anything 3D',
+    tools: [
+      {
+        name: 'Unity',
+        description: 'Game engine',
+        href: 'https://unity.com/',
+        icon: import('@/assets/tools/unity.svg?raw'),
+        keywords: 'gamedev c#'
+      },
+      {
+        name: 'Unreal Engine',
+        description: 'Game engine',
+        href: 'https://www.unrealengine.com/',
+        icon: import('@/assets/tools/unreal.svg?raw'),
+        keywords: 'gamedev ue5 c++'
+      },
+      {
+        name: 'Blender',
+        description: '3D modeling & animation',
+        href: 'https://www.blender.org/',
+        icon: import('@/assets/tools/blender.svg?raw'),
+        color: '#F5792A',
+        keywords: 'modelling render'
+      }
+    ]
+  },
+  {
+    id: 'design',
+    title: 'Design & Video',
+    chip: 'Design',
+    description: 'Frag movies, strategy videos, textures and mockups',
+    tools: [
+      {
+        name: 'Figma',
+        description: 'Design & prototyping',
+        href: 'https://www.figma.com/',
+        icon: import('@/assets/tools/figma.svg?raw'),
+        color: '#F24E1E',
+        keywords: 'ui ux mockup'
+      },
+      {
+        name: 'DaVinci Resolve',
+        description: 'Video editing',
+        href: 'https://www.blackmagicdesign.com/products/davinciresolve/',
+        icon: import('@/assets/tools/resolve.svg?raw'),
+        color: '#3A9BDC',
+        keywords: 'video color grading'
+      },
+      {
+        name: 'GIMP',
+        description: 'Photos & textures',
+        href: 'https://www.gimp.org/',
+        icon: import('@/assets/tools/gimp.svg?raw'),
+        color: '#8A7F6A',
+        keywords: 'image editing'
+      },
+      {
+        name: 'Photoshop',
+        description: 'Photos & textures',
+        href: 'https://www.adobe.com/products/photoshop',
+        icon: import('@/assets/tools/photoshop.svg?raw'),
+        color: '#31A8FF',
+        keywords: 'image editing adobe'
+      },
+      {
+        name: 'After Effects',
+        description: 'Motion graphics',
+        href: 'https://www.adobe.com/products/aftereffects',
+        icon: import('@/assets/tools/aftereffects.svg?raw'),
+        color: '#9999FF',
+        keywords: 'video vfx adobe'
+      },
+      {
+        name: 'Audacity',
+        description: 'Audio editing',
+        href: 'https://www.audacityteam.org/',
+        icon: import('@/assets/tools/audacity.svg?raw'),
+        color: '#F7B500',
+        keywords: 'sound'
+      }
+    ]
+  }
+]
