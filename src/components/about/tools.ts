@@ -284,7 +284,14 @@ export const toolCategories: ToolCategory[] = [
         href: 'https://docs.vllm.ai/',
         icon: import('@/assets/tools/vllm.svg?raw'),
         color: '#30A2FF',
-        keywords: 'ai llm serving models gpu self-hosting'
+        keywords: 'ai llm serving models open weight gpu self-hosting'
+      },
+      {
+        name: 'Ollama',
+        description: 'Local LLMs',
+        href: 'https://ollama.com/',
+        icon: import('@/assets/tools/ollama.svg?raw'),
+        keywords: 'ai llm local models open weight self-hosting'
       },
       {
         name: 'ElevenLabs API',
