@@ -53,7 +53,7 @@ There are no tests. `npm run build` is the verification step.
 | Home page Skills: tool shuffle, "Ask what I know" box and suggested questions | Opening set: `featured: true` on tools in `src/components/about/tools.ts`. Draw size and suggested questions: `src/components/home/SkillsAsk.astro` |
 | Projects list | `src/pages/projects/index.astro` (arrays passed to `ProjectSection`) |
 | About page: bio, hobbies, social links, website history timeline | `src/pages/about/index.astro` |
-| About page pictures (shown with `src/components/about/Photo.astro`: caption, optional crop, click to zoom) | `src/assets/about/` |
+| About page picture component: caption, optional crop, click to zoom | `src/components/about/Photo.astro` |
 | Tools & skills for the About page and the front page (categories, tools, search keywords, brand colors) | `src/components/about/tools.ts` |
 | Links page data: recommended courses, friends, other links | `public/links.json` |
 | Links page layout | `src/pages/links/index.astro` |

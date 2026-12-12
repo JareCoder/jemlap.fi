@@ -5,8 +5,6 @@ import PageLayout from '@/layouts/CommonPage.astro'
 import Photo from '@/components/about/Photo.astro'
 import Substats from '@/components/about/Substats.astro'
 import ToolExplorer from '@/components/about/ToolExplorer.astro'
-import frontPageAfter from '@/assets/about/front-page-after.webp'
-import frontPageBefore from '@/assets/about/front-page-before.webp'
 
 import junctionTeam from '../../content/blog/junction-2024/team.jpg'
 
@@ -140,35 +138,14 @@ const headings = [
       },
       {
         date: '2026-12-09',
-        content: 'Rebuilt the Tools & Skills section with 80+ tools, search and category filters.'
-      },
-      {
-        date: '2026-12-09',
-        content:
-          'Front page Skills now shuffles through the tools and has an "Ask what I know" box.'
+        content: 'Rebuilt Tools & Skills with search and filters. Added skills to the front page.'
       },
       {
         date: '2026-12-12',
-        content: 'Refreshed the About page with new text and pictures.'
+        content: 'Refreshed the About page text and added a team photo.'
       }
     ]}
   />
-  <div class='my-6 grid gap-x-4 gap-y-5 sm:grid-cols-2'>
-    <Photo
-      src={frontPageBefore}
-      alt='Front page with a plain dark blue gradient background and section titles on the left'
-      sizes='(min-width: 640px) 370px, 100vw'
-    >
-      Before: the original front page
-    </Photo>
-    <Photo
-      src={frontPageAfter}
-      alt='Front page with a forest photo in the background and the sections on dark glass panels'
-      sizes='(min-width: 640px) 370px, 100vw'
-    >
-      After: the November 2026 redesign
-    </Photo>
-  </div>
   <p>
     The smooth operation and customization of this website relies on these amazing projects/service
     providers:
@@ -220,6 +197,6 @@ const headings = [
     </li>
   </ul>
 
-  {/* Click to zoom for the Photo components */}
+  {/* Click to zoom for the Photo component */}
   <MediumZoom />
 </PageLayout>
