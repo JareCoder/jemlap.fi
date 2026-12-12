@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+import { cn } from 'astro-pure/utils'
+
+interface Props {
+  class?: string
+  src: ImageMetadata
+  alt: string
+  /** Space the picture takes on the page, as an `<img sizes>` value */
+  sizes: string
+  /** Crop to this width / height ratio instead of the picture's own */
+  ratio?: number
+  /** Part of the picture to keep when cropping */
+  position?: string
+}
+
+const { class: className, src, alt, sizes, ratio, position } = Astro.props
+
+const width = Math.min(src.width, 1600)
+const height = Math.round(width / (ratio ?? src.width / src.height))
+const widths = [400, 800, 1200].filter((w) => w < width).concat(width)
+---
+
+{/* The zoomable class needs <MediumZoom /> from astro-pure/advanced on the page */}
+<figure class={cn('my-0', className)}>
+  <Image
+    {src}
+    {alt}
+    {width}
+    {height}
+    {widths}
+    {sizes}
+    {position}
+    fit='cover'
+    class='zoomable h-auto w-full rounded-xl border'
+  />
+  <figcaption class='mt-2 text-sm text-muted-foreground'>
+    <slot />
+  </figcaption>
+</figure>

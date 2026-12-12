@@ -1,8 +1,12 @@
 ---
+import { MediumZoom } from 'astro-pure/advanced'
 import { Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
+import Photo from '@/components/about/Photo.astro'
 import Substats from '@/components/about/Substats.astro'
 import ToolExplorer from '@/components/about/ToolExplorer.astro'
+
+import junctionTeam from '../../content/blog/junction-2024/team.jpg'
 
 const headings = [
   { depth: 2, slug: 'hobbies', text: 'Hobbies' },
@@ -15,40 +19,43 @@ const headings = [
 <PageLayout title='About' {headings} view>
   <p>Hi! I'm Jesse, a software developer based in Finland. Nice to meet you!</p>
   <p>
-    I love building things, solving problems, and always chasing the next challenge. These days, I'm
-    focused on web, mobile and cloud development — but my experience goes far beyond that. From
-    system administration to networking and from server hosting to game development. If it looks
-    interesting, I probably tried messing with it!
+    I love building things and solving problems, especially alongside people who share that same
+    energy. At Mankeli, that means jumping into all kinds of consulting projects. At Gigi, I focus
+    on platform development and scaling infrastructure. Over at Saarni Cloud, I help keep the cloud
+    and self-hosted AI running smoothly. Alongside work, I'm studying Information Technology at the
+    University of Turku.
+  </p>
+  <Photo
+    src={junctionTeam}
+    alt='Five members of Team Mankeli with their arms around each other at the Junction 2024 venue'
+    ratio={8 / 7}
+    position='bottom'
+    sizes='(min-width: 1024px) 320px, 100vw'
+    class='mb-5 lg:float-right lg:mb-4 lg:ms-6 lg:mt-1 lg:w-80'
+  >
+    Team Mankeli at <a href='/blog/junction-2024'>Junction 2024</a>, where we placed 3rd overall
+  </Photo>
+  <p>
+    My background is in full-stack development using tools like React, Astro, Node.js, and .NET. On
+    the cloud side, I work across AWS, Azure, and GCP, deploying everything from RTMP streaming
+    services and game servers to websites and production databases. Lately, I've also been building
+    MCP servers and self-hosting open-weight language models.
   </p>
   <p>
-    My background is rooted in full-stack development, with solid experience across both front-end
-    and back-end technologies. I've worked with various frameworks and libraries like React, Astro,
-    Node.js and .NET. On the cloud side, I'm familiar with platforms like AWS and Azure, and have
-    deployed and managed a wide scale of applications and projects — from RTMP streaming services
-    and game servers to all kinds of websites and production-grade databases.
+    As great as the cloud is, I still love tinkering with physical hardware. Whether it's a
+    Raspberry Pi, a NAS, or a gaming PC, there's something uniquely satisfying about understanding
+    the entire system—from the network stack all the way down to the metal.
   </p>
   <p>
-    While cloud platforms offer many great scalable solutions, I have my personal need to fiddle
-    with hardware. Be it a Raspberry Pi, a NAS server or a gaming PC — doing it myself has its
-    charm. There is something special about having a total understanding of the system. From the
-    network stack all the way down to the hardware and software.
+    I love learning, though I enjoy teaching even more. I've taught, mentored, and coached during my
+    military service, throughout my studies, and in my roles at Pelikaverit and Mankeli. Teaching
+    deepens my own understanding, and watching someone hit that "lightbulb moment" is hard to beat.
   </p>
   <p>
-    As the few previous paragraphs suggest, I really enjoy learning — but what I enjoy even more is
-    teaching. I've been fortunate to get hands-on experience in teaching, mentoring and coaching
-    throughout my mandatory military service, my studies, and my work at Pelikaverit and Mankeli.
-    Not only does it help me to deepen my own understanding of the subject, but it's also super
-    rewarding to see someone else grow and have those lightbulb moments.
-  </p>
-  <p>
-    So what is a fantastic environment for learning and teaching? The whole world of gaming, hands
-    down! My interest in programming and server hosting actually started with Minecraft back when I
-    was just a little kid. We'd figure out how to build mods and setup servers with my friends just
-    so we could play together. And I'm still self-hosting a server for my international friend group
-    today. That early curiosity evolved into a passion for more competitive team games like CS2 and
-    Rocket League, which led me into 3D modeling, animation, game engines and even coaching.
-    Sometimes, even a simple frag movie or a strategy video can be a powerful way to learn and teach
-    — be it skills in the game or outside of it!
+    And what better place to learn and teach than gaming? Minecraft is what first got me into
+    programming and hosting servers as a kid, and I still run a server for my friends today. Later
+    came CS2 and Rocket League, which pulled me into 3D modeling, animation, game engines, and
+    coaching.
   </p>
 
   {/* general-talk */}
@@ -56,7 +63,7 @@ const headings = [
   <ul>
     <li>Coding of course!</li>
     <li>Server / service hosting (Minecraft and other game servers & services)</li>
-    <li>Building PC's, servers and others</li>
+    <li>Building PCs, servers and others</li>
     <li>Competitive video games (CS2, Rocket League, Marvel Rivals)</li>
     <li>Board and card games (Bunch of classics, Keyforge)</li>
     <li>Cooking & baking</li>
@@ -73,7 +80,7 @@ const headings = [
 
   {/* social-networks */}
   <h2 id='social-networks'>Social Networks</h2>
-  <p>Want to connect or take a peek what I'm interested in? Check these out!</p>
+  <p>Want to connect or take a peek at what I'm interested in? Check these out!</p>
   <Substats
     stats={[
       {
@@ -133,11 +140,11 @@ const headings = [
       },
       {
         date: '2026-12-09',
-        content: 'Rebuilt the Tools & Skills section with 80+ tools, search and category filters.'
+        content: 'Rebuilt Tools & Skills with search and filters. Added skills to the front page.'
       },
       {
-        date: '2026-12-09',
-        content: 'Front page Skills now shuffles through the tools and has an "Ask what I know" box.'
+        date: '2026-12-12',
+        content: 'Refreshed the About page text and added a team photo.'
       }
     ]}
   />
@@ -191,4 +198,7 @@ const headings = [
       </a>
     </li>
   </ul>
+
+  {/* Click to zoom for the Photo component */}
+  <MediumZoom />
 </PageLayout>
