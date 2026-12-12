@@ -2,11 +2,16 @@
 import { MediumZoom } from 'astro-pure/advanced'
 import { Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
+import HobbyCard from '@/components/about/HobbyCard.astro'
 import Photo from '@/components/about/Photo.astro'
 import Substats from '@/components/about/Substats.astro'
 import ToolExplorer from '@/components/about/ToolExplorer.astro'
-
-import junctionTeam from '../../content/blog/junction-2024/team.jpg'
+import aiKnightTalk from '@/assets/about/ai-knight-talk.webp'
+import bridge from '@/assets/about/intro-bridge.webp'
+import junctionTeam from '@/assets/about/junction-2026.webp'
+import diving from '@/assets/about/travel-diving.webp'
+import quarry from '@/assets/about/travel-quarry.webp'
+import rocks from '@/assets/about/travel-rocks.webp'
 
 const headings = [
   { depth: 2, slug: 'hobbies', text: 'Hobbies' },
@@ -17,6 +22,12 @@ const headings = [
 ---
 
 <PageLayout title='About' {headings} view>
+  <Photo
+    src={bridge}
+    alt='Jesse walking across a wooden bridge next to a cliff, wearing a cap and sunglasses'
+    sizes='(min-width: 1024px) 760px, 100vw'
+    class='mb-6'
+  />
   <p>Hi! I'm Jesse, a software developer based in Finland. Nice to meet you!</p>
   <p>
     I love building things and solving problems, especially alongside people who share that same
@@ -27,13 +38,13 @@ const headings = [
   </p>
   <Photo
     src={junctionTeam}
-    alt='Five members of Team Mankeli with their arms around each other at the Junction 2024 venue'
-    ratio={8 / 7}
-    position='bottom'
-    sizes='(min-width: 1024px) 320px, 100vw'
-    class='mb-5 lg:float-right lg:mb-4 lg:ms-6 lg:mt-1 lg:w-80'
+    alt='Three members of Team Mankeli in front of a Valio Aimo sign at Junction 2026'
+    ratio={3 / 2}
+    sizes='(min-width: 1024px) 352px, 100vw'
+    class='mb-5 lg:float-right lg:mb-4 lg:ms-6 lg:mt-1 lg:w-88'
   >
-    Team Mankeli at <a href='/blog/junction-2024'>Junction 2024</a>, where we placed 3rd overall
+    Part of Team Mankeli at Junction 2026, where we{' '}
+    <a href='/projects#hackathons'>won the Valio Aimo track</a>. Photo: Phuong (Maddy)
   </Photo>
   <p>
     My background is in full-stack development using tools like React, Astro, Node.js, and .NET. On
@@ -46,6 +57,17 @@ const headings = [
     Raspberry Pi, a NAS, or a gaming PC, there's something uniquely satisfying about understanding
     the entire system—from the network stack all the way down to the metal.
   </p>
+  <Photo
+    src={aiKnightTalk}
+    alt='Jesse speaking into a microphone in front of a large screen with the title of the talk'
+    ratio={3 / 2}
+    position='top'
+    sizes='(min-width: 1024px) 352px, 100vw'
+    class='mb-5 lg:float-left lg:clear-both lg:mb-4 lg:me-6 lg:mt-1 lg:w-88'
+  >
+    Speaking at Agentic AI Knight Turku in August 2026: "Requirements for self-hosting AI in a
+    corporate environment". Photo: Bambi Dang
+  </Photo>
   <p>
     I love learning, though I enjoy teaching even more. I've taught, mentored, and coached during my
     military service, throughout my studies, and in my roles at Pelikaverit and Mankeli. Teaching
@@ -59,14 +81,40 @@ const headings = [
   </p>
 
   {/* general-talk */}
-  <h2 id='hobbies'>Hobbies</h2>
+  <h2 id='hobbies' class='clear-both'>
+    Hobbies
+  </h2>
+  <div class='my-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-4'>
+    <HobbyCard
+      class='col-span-full'
+      title='Traveling'
+      description='Meteora in Greece, the Rummu quarry in Estonia and scuba diving in Hurghada, Egypt'
+      photos={[
+        {
+          src: rocks,
+          alt: 'Jesse with a backpack, looking out over tall rock formations',
+          position: 'bottom'
+        },
+        {
+          src: quarry,
+          alt: 'Jesse standing above a quarry lake and its half-sunken building',
+          position: 'bottom'
+        },
+        {
+          src: diving,
+          alt: 'Jesse scuba diving above a coral reef and making the OK sign',
+          position: 'right'
+        }
+      ]}
+    />
+    <HobbyCard title='Builds' description='PCs, servers and others' />
+    <HobbyCard title='Competitive games' description='CS2, Rocket League, Marvel Rivals' />
+    <HobbyCard title='Board and card games' description='Bunch of classics, Keyforge' />
+    <HobbyCard title='Cooking & baking' />
+  </div>
   <ul>
     <li>Coding of course!</li>
     <li>Server / service hosting (Minecraft and other game servers & services)</li>
-    <li>Building PCs, servers and others</li>
-    <li>Competitive video games (CS2, Rocket League, Marvel Rivals)</li>
-    <li>Board and card games (Bunch of classics, Keyforge)</li>
-    <li>Cooking & baking</li>
     <li>Video Production, 3D & Game Engines</li>
     <li>Coaching, teaching and tutoring</li>
   </ul>
@@ -144,7 +192,7 @@ const headings = [
       },
       {
         date: '2026-12-12',
-        content: 'Refreshed the About page text and added a team photo.'
+        content: 'Refreshed the About page with new text and photos.'
       }
     ]}
   />

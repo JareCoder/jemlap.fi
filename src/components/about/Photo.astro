@@ -36,7 +36,9 @@ const widths = [400, 800, 1200].filter((w) => w < width).concat(width)
     fit='cover'
     class='zoomable h-auto w-full rounded-xl border'
   />
-  <figcaption class='mt-2 text-sm text-muted-foreground'>
-    <slot />
-  </figcaption>
+  {Astro.slots.has('default') && (
+    <figcaption class='mt-2 text-sm italic text-muted-foreground'>
+      <slot />
+    </figcaption>
+  )}
 </figure>

@@ -1,0 +1,35 @@
+---
+import type { ImageMetadata } from 'astro'
+
+import { cn } from 'astro-pure/utils'
+
+import Photo from './Photo.astro'
+
+interface Props {
+  class?: string
+  title: string
+  description?: string
+  /** One photo, or three side by side on a full-width card. Without any, it gets a placeholder */
+  photos?: { src: ImageMetadata; alt: string; position?: string }[]
+}
+
+const { class: className, title, description, photos = [] } = Astro.props
+---
+
+<div class={cn('flex flex-col gap-y-2', className)}>
+  {photos.length > 0 ? (
+    <div class={cn('grid gap-3 sm:gap-4', photos.length > 1 && 'grid-cols-3')}>
+      {photos.map((photo) => (
+        <Photo {...photo} ratio={1} sizes='(min-width: 1024px) 245px, 50vw' />
+      ))}
+    </div>
+  ) : (
+    <div class='flex aspect-square items-center justify-center rounded-xl border border-dashed bg-muted text-sm text-muted-foreground'>
+      Photo coming
+    </div>
+  )}
+  <div class='text-sm italic'>
+    <div class='font-medium text-foreground'>{title}</div>
+    {description && <div class='text-muted-foreground'>{description}</div>}
+  </div>
+</div>
